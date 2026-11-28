@@ -1,0 +1,169 @@
+/* mono2 — hanging islands with powerline cap glyphs.
+ *
+ * Same three-island idea as monowaybar, but the cut corners are drawn by
+ * Nerd Font triangles in separate custom/cap-* modules instead of
+ * border-radius. The bar window is transparent: only islands and caps paint.
+ *
+ * Colours: four tokens below. Change them here; the caps read @island, so
+ * they always match the island fill.
+ *
+ * Alt palettes (replace the four lines):
+ *   Nord:     island rgba(46, 52, 64, 0.92)  text #d8dee9  accent #88c0d0  urgent #bf616a
+ *   Gruvbox:  island rgba(40, 40, 40, 0.92)  text #ebdbb2  accent #fabd2f  urgent #fb4934
+ *   Rosé Pine: island rgba(25, 23, 36, 0.92) text #e0def4  accent #c4a7e7  urgent #eb6f92
+ *
+ * Keep the island alpha at 0.92 and the cap colour identical: a cap is the
+ * same rgba() fill, so any difference shows up as a seam at the island edge.
+ */
+
+@define-color island  rgba(15, 15, 20, 0.92);   /* island + cap fill (must match) */
+@define-color text    #cdd6f4;
+@define-color accent  #89b4fa;                   /* Arch blue */
+@define-color urgent  #f38ba8;
+
+/* ---------- Reset ---------- */
+* {
+  font-family: "JetBrainsMono Nerd Font", "Symbols Nerd Font", monospace;
+  font-size: 13px;
+  font-weight: 600;
+  border: none;
+  border-radius: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------- Window ----------
+ * No chrome at all: the islands are the bar. */
+window#waybar {
+  background: transparent;
+  background-image: none;
+  color: @text;
+  border: none;
+  box-shadow: none;
+}
+
+tooltip {
+  background: @island;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  color: @text;
+}
+
+tooltip label {
+  padding: 4px 8px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* ---------- Island bodies ----------
+ * Waybar stretches modules to the bar height, so 32 px here means these
+ * islands touch the top and bottom of the 32 px bar. Change "height" in
+ * config.jsonc and both islands and caps follow. */
+#custom-menu,
+#workspaces,
+#clock {
+  background: @island;
+  color: @text;
+  padding: 0 14px;
+  transition: all 200ms ease;
+}
+
+/* ---------- Caps (cut corners) ----------
+ * Triangles in the island colour, glued to the island edges. The flat edge
+ * of each glyph faces its island, the diagonal faces the transparent bar.
+ *
+ * The 32 px font draws a glyph taller than the 32 px bar (the cap is meant to
+ * be clipped by the bar edge, which is why the cut starts at the screen top).
+ * Waybar sizes the bar from its modules, so the negative vertical margin keeps
+ * the cap's size request at 32 px; without it Waybar grows the whole bar to
+ * 43 px and the islands get 11 px thicker. */
+#custom-cap-l-end,
+#custom-cap-c-start,
+#custom-cap-c-end,
+#custom-cap-r-start {
+  color: @island;
+  font-size: 32px;
+  margin: -6px 0;
+  padding: 0;
+}
+
+/* ---------- Left: Arch mark + chevron ---------- */
+#custom-menu {
+  color: @accent;
+  font-size: 15px;
+  padding-left: 16px;
+  padding-right: 6px;
+}
+
+/* Text-only hover: tinting the island background would leave the cap in the
+ * old colour, because the cap is a separate widget. */
+#custom-menu:hover {
+  color: #ffffff;
+}
+
+/* ---------- Centre: workspaces ---------- */
+#workspaces {
+  padding: 0 6px;
+}
+
+#workspaces button {
+  padding: 0 10px;
+  color: @text;
+  background: transparent;
+  border-bottom: 2px solid transparent;
+  transition: all 200ms ease;
+}
+
+/* Empty but always drawn (declared persistent, no windows): quiet, still
+ * clickable. Waybar marks these .empty; .persistent alone means "declared
+ * persistent" and is also set on occupied workspaces, so it must not dim. */
+#workspaces button.empty {
+  color: rgba(205, 214, 244, 0.35);
+}
+
+/* Shown on another output: same weight as an occupied workspace. */
+#workspaces button.visible {
+  color: @text;
+}
+
+#workspaces button:hover {
+  color: @text;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Active: accent text, faint accent wash and a 2 px underline. The extra
+ * horizontal padding makes it wider than the other chips. */
+#workspaces button.active {
+  color: @accent;
+  padding: 0 16px;
+  background: rgba(137, 180, 250, 0.12);
+  border-bottom: 2px solid @accent;
+}
+
+#workspaces button.active:hover {
+  color: #ffffff;
+}
+
+/* Urgent: soft red flash. The static underline still marks it if the
+ * animation is ignored. */
+#workspaces button.urgent {
+  color: @urgent;
+  border-bottom: 2px solid @urgent;
+  animation: blink 1s ease-in-out infinite alternate;
+}
+
+@keyframes blink {
+  to { background: rgba(243, 139, 168, 0.18); }
+}
+
+/* ---------- Right: clock ---------- */
+#clock {
+  padding-left: 8px;
+  padding-right: 18px;
+  letter-spacing: 0.5px;
+}
+
+#clock:hover {
+  color: @accent;
+}

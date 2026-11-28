@@ -1,0 +1,497 @@
+@import "colors.css";
+@import "palette.css";
+
+* {
+    font-family: "Fira Sans", "JetBrainsMono Nerd Font", "Noto Sans", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+window#waybar {
+    background: transparent;
+    color: @foreground;
+}
+
+.modules-left,
+.modules-center,
+.modules-right {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+.modules-left {
+    margin-left: 1px;
+}
+
+.modules-right {
+    margin-right: 1px;
+}
+
+/* ------------------------------------------------------------------
+   Workspaces - one module per workspace, ArchGlass mechanics:
+   inactive = compact numbered bead, active = expanded pill showing the
+   focused app's icon. Empty workspaces 5-10 hide themselves.
+   ------------------------------------------------------------------ */
+
+#workspaces {
+    padding: 0;
+    margin: 0;
+}
+
+#custom-workspace-1 {
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 13px;
+    font-weight: 800;
+    color: @ws1;
+    background-color: transparent;
+    background-image: none;
+    border: 1px solid alpha(@ws1, 0.22);
+    border-radius: 999px;
+    min-width: 12px;
+    padding: 0 9px;
+    margin: 8px 2px;
+}
+
+#custom-workspace-1:hover {
+    color: @foreground;
+    background-color: alpha(@ws1, 0.14);
+    border-color: alpha(@ws1, 0.55);
+}
+
+#custom-workspace-1.active,
+#custom-workspace-1.active-empty {
+    color: @foreground;
+    background-color: alpha(@ws1, 0.22);
+    background-image: linear-gradient(to bottom, alpha(@ws1, 0.40), alpha(@ws1, 0.16));
+    border-color: alpha(@ws1, 0.95);
+    padding: 0 16px;
+    border-radius: 999px;
+    font-size: 15px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+#custom-workspace-1.empty {
+    opacity: 0.45;
+}
+
+#custom-workspace-2 {
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 13px;
+    font-weight: 800;
+    color: @ws2;
+    background-color: transparent;
+    background-image: none;
+    border: 1px solid alpha(@ws2, 0.22);
+    border-radius: 999px;
+    min-width: 12px;
+    padding: 0 9px;
+    margin: 8px 2px;
+}
+
+#custom-workspace-2:hover {
+    color: @foreground;
+    background-color: alpha(@ws2, 0.14);
+    border-color: alpha(@ws2, 0.55);
+}
+
+#custom-workspace-2.active,
+#custom-workspace-2.active-empty {
+    color: @foreground;
+    background-color: alpha(@ws2, 0.22);
+    background-image: linear-gradient(to bottom, alpha(@ws2, 0.40), alpha(@ws2, 0.16));
+    border-color: alpha(@ws2, 0.95);
+    padding: 0 16px;
+    border-radius: 999px;
+    font-size: 15px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+#custom-workspace-2.empty {
+    opacity: 0.45;
+}
+
+#custom-workspace-3 {
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 13px;
+    font-weight: 800;
+    color: @ws3;
+    background-color: transparent;
+    background-image: none;
+    border: 1px solid alpha(@ws3, 0.22);
+    border-radius: 999px;
+    min-width: 12px;
+    padding: 0 9px;
+    margin: 8px 2px;
+}
+
+#custom-workspace-3:hover {
+    color: @foreground;
+    background-color: alpha(@ws3, 0.14);
+    border-color: alpha(@ws3, 0.55);
+}
+
+#custom-workspace-3.active,
+#custom-workspace-3.active-empty {
+    color: @foreground;
+    background-color: alpha(@ws3, 0.22);
+    background-image: linear-gradient(to bottom, alpha(@ws3, 0.40), alpha(@ws3, 0.16));
+    border-color: alpha(@ws3, 0.95);
+    padding: 0 16px;
+    border-radius: 999px;
+    font-size: 15px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+#custom-workspace-3.empty {
+    opacity: 0.45;
+}
+
+#custom-workspace-4 {
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 13px;
+    font-weight: 800;
+    color: @ws4;
+    background-color: transparent;
+    background-image: none;
+    border: 1px solid alpha(@ws4, 0.22);
+    border-radius: 999px;
+    min-width: 12px;
+    padding: 0 9px;
+    margin: 8px 2px;
+}
+
+#custom-workspace-4:hover {
+    color: @foreground;
+    background-color: alpha(@ws4, 0.14);
+    border-color: alpha(@ws4, 0.55);
+}
+
+#custom-workspace-4.active,
+#custom-workspace-4.active-empty {
+    color: @foreground;
+    background-color: alpha(@ws4, 0.22);
+    background-image: linear-gradient(to bottom, alpha(@ws4, 0.40), alpha(@ws4, 0.16));
+    border-color: alpha(@ws4, 0.95);
+    padding: 0 16px;
+    border-radius: 999px;
+    font-size: 15px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+#custom-workspace-4.empty {
+    opacity: 0.45;
+}
+
+#custom-workspace-5 {
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 13px;
+    font-weight: 800;
+    color: @ws5;
+    background-color: transparent;
+    background-image: none;
+    border: 1px solid alpha(@ws5, 0.22);
+    border-radius: 999px;
+    min-width: 12px;
+    padding: 0 9px;
+    margin: 8px 2px;
+}
+
+#custom-workspace-5:hover {
+    color: @foreground;
+    background-color: alpha(@ws5, 0.14);
+    border-color: alpha(@ws5, 0.55);
+}
+
+#custom-workspace-5.active,
+#custom-workspace-5.active-empty {
+    color: @foreground;
+    background-color: alpha(@ws5, 0.22);
+    background-image: linear-gradient(to bottom, alpha(@ws5, 0.40), alpha(@ws5, 0.16));
+    border-color: alpha(@ws5, 0.95);
+    padding: 0 16px;
+    border-radius: 999px;
+    font-size: 15px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+#custom-workspace-5.empty {
+    opacity: 0.45;
+}
+
+#custom-workspace-6 {
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 13px;
+    font-weight: 800;
+    color: @ws6;
+    background-color: transparent;
+    background-image: none;
+    border: 1px solid alpha(@ws6, 0.22);
+    border-radius: 999px;
+    min-width: 12px;
+    padding: 0 9px;
+    margin: 8px 2px;
+}
+
+#custom-workspace-6:hover {
+    color: @foreground;
+    background-color: alpha(@ws6, 0.14);
+    border-color: alpha(@ws6, 0.55);
+}
+
+#custom-workspace-6.active,
+#custom-workspace-6.active-empty {
+    color: @foreground;
+    background-color: alpha(@ws6, 0.22);
+    background-image: linear-gradient(to bottom, alpha(@ws6, 0.40), alpha(@ws6, 0.16));
+    border-color: alpha(@ws6, 0.95);
+    padding: 0 16px;
+    border-radius: 999px;
+    font-size: 15px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+#custom-workspace-6.empty {
+    opacity: 0.45;
+}
+
+#custom-workspace-7 {
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 13px;
+    font-weight: 800;
+    color: @ws7;
+    background-color: transparent;
+    background-image: none;
+    border: 1px solid alpha(@ws7, 0.22);
+    border-radius: 999px;
+    min-width: 12px;
+    padding: 0 9px;
+    margin: 8px 2px;
+}
+
+#custom-workspace-7:hover {
+    color: @foreground;
+    background-color: alpha(@ws7, 0.14);
+    border-color: alpha(@ws7, 0.55);
+}
+
+#custom-workspace-7.active,
+#custom-workspace-7.active-empty {
+    color: @foreground;
+    background-color: alpha(@ws7, 0.22);
+    background-image: linear-gradient(to bottom, alpha(@ws7, 0.40), alpha(@ws7, 0.16));
+    border-color: alpha(@ws7, 0.95);
+    padding: 0 16px;
+    border-radius: 999px;
+    font-size: 15px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+#custom-workspace-7.empty {
+    opacity: 0.45;
+}
+
+#custom-workspace-8 {
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 13px;
+    font-weight: 800;
+    color: @ws8;
+    background-color: transparent;
+    background-image: none;
+    border: 1px solid alpha(@ws8, 0.22);
+    border-radius: 999px;
+    min-width: 12px;
+    padding: 0 9px;
+    margin: 8px 2px;
+}
+
+#custom-workspace-8:hover {
+    color: @foreground;
+    background-color: alpha(@ws8, 0.14);
+    border-color: alpha(@ws8, 0.55);
+}
+
+#custom-workspace-8.active,
+#custom-workspace-8.active-empty {
+    color: @foreground;
+    background-color: alpha(@ws8, 0.22);
+    background-image: linear-gradient(to bottom, alpha(@ws8, 0.40), alpha(@ws8, 0.16));
+    border-color: alpha(@ws8, 0.95);
+    padding: 0 16px;
+    border-radius: 999px;
+    font-size: 15px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+#custom-workspace-8.empty {
+    opacity: 0.45;
+}
+
+#custom-workspace-9 {
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 13px;
+    font-weight: 800;
+    color: @ws9;
+    background-color: transparent;
+    background-image: none;
+    border: 1px solid alpha(@ws9, 0.22);
+    border-radius: 999px;
+    min-width: 12px;
+    padding: 0 9px;
+    margin: 8px 2px;
+}
+
+#custom-workspace-9:hover {
+    color: @foreground;
+    background-color: alpha(@ws9, 0.14);
+    border-color: alpha(@ws9, 0.55);
+}
+
+#custom-workspace-9.active,
+#custom-workspace-9.active-empty {
+    color: @foreground;
+    background-color: alpha(@ws9, 0.22);
+    background-image: linear-gradient(to bottom, alpha(@ws9, 0.40), alpha(@ws9, 0.16));
+    border-color: alpha(@ws9, 0.95);
+    padding: 0 16px;
+    border-radius: 999px;
+    font-size: 15px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+#custom-workspace-9.empty {
+    opacity: 0.45;
+}
+
+#custom-workspace-10 {
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 13px;
+    font-weight: 800;
+    color: @ws10;
+    background-color: transparent;
+    background-image: none;
+    border: 1px solid alpha(@ws10, 0.22);
+    border-radius: 999px;
+    min-width: 12px;
+    padding: 0 9px;
+    margin: 8px 2px;
+}
+
+#custom-workspace-10:hover {
+    color: @foreground;
+    background-color: alpha(@ws10, 0.14);
+    border-color: alpha(@ws10, 0.55);
+}
+
+#custom-workspace-10.active,
+#custom-workspace-10.active-empty {
+    color: @foreground;
+    background-color: alpha(@ws10, 0.22);
+    background-image: linear-gradient(to bottom, alpha(@ws10, 0.40), alpha(@ws10, 0.16));
+    border-color: alpha(@ws10, 0.95);
+    padding: 0 16px;
+    border-radius: 999px;
+    font-size: 15px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+#custom-workspace-10.empty {
+    opacity: 0.45;
+}
+
+/* ------------------------------------------------------------------
+   Clock
+   ------------------------------------------------------------------ */
+
+#clock {
+    color: @time;
+    border: 1px solid alpha(@time, 0.45);
+    border-radius: 14px;
+    padding: 2px 11px;
+    margin: 8px 3px;
+    font-weight: 800;
+    background-image: linear-gradient(to bottom, alpha(@time, 0.18), alpha(@time, 0.06));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
+
+#clock:hover {
+    border-color: alpha(@time, 0.72);
+    background-image: linear-gradient(to bottom, alpha(@time, 0.28), alpha(@time, 0.12));
+}
+
+#custom-ampm {
+    color: @ampm;
+    border: 1px solid alpha(@ampm, 0.45);
+    border-radius: 14px;
+    padding: 2px 9px;
+    margin: 8px 3px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    background-image: linear-gradient(to bottom, alpha(@ampm, 0.18), alpha(@ampm, 0.06));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
+
+#custom-ampm:hover {
+    border-color: alpha(@ampm, 0.72);
+    background-image: linear-gradient(to bottom, alpha(@ampm, 0.28), alpha(@ampm, 0.12));
+}
+
+/* ------------------------------------------------------------------
+   Right island - menu and Arch logo. The Arch logo always keeps the
+   live theme accent (@primary) and is never recoloured by the palette.
+   ------------------------------------------------------------------ */
+
+#custom-arch,
+#custom-control-center {
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 15px;
+    border: 1px solid;
+    border-radius: 14px;
+    /* Nerd Font glyph ink sits ~2px right of its advance box; equalise it. */
+    padding: 2px 12px 2px 8px;
+    margin: 8px 3px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
+
+#custom-control-center {
+    padding: 2px 13px 2px 7px;
+    color: @cc;
+    border-color: alpha(@cc, 0.45);
+    background-image: linear-gradient(to bottom, alpha(@cc, 0.18), alpha(@cc, 0.06));
+}
+
+#custom-arch {
+    color: @primary;
+    border-color: alpha(@primary, 0.50);
+    background-image: linear-gradient(to bottom, alpha(@primary, 0.20), alpha(@primary, 0.07));
+}
+
+#custom-control-center:hover {
+    border-color: alpha(@cc, 0.72);
+    background-image: linear-gradient(to bottom, alpha(@cc, 0.28), alpha(@cc, 0.12));
+}
+
+#custom-arch:hover {
+    border-color: alpha(@primary, 0.78);
+    background-image: linear-gradient(to bottom, alpha(@primary, 0.30), alpha(@primary, 0.13));
+}
+
+
+
+/* ------------------------------------------------------------------
+   Tooltip
+   ------------------------------------------------------------------ */
+
+tooltip {
+    background: rgba(20, 24, 30, 0.97);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 10px;
+    padding: 10px;
+}
+
+tooltip label {
+    color: @foreground;
+}
+

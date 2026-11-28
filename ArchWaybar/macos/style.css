@@ -1,0 +1,336 @@
+/* macOS / GNOME frosted glass bar (macOS theme bundle).
+ *
+ * A floating translucent capsule: strong backdrop blur comes from Hyprland
+ * (layerrule on the "waybar" namespace), while this sheet adds the frosted
+ * tint, hairline light border, inner highlight and soft drop shadow.
+ *
+ * Colours are pinned by ~/.local/bin/macos-palette.
+ */
+
+@import "colors.css";
+
+/* ---------- Palette ---------- */
+@define-color text        @foreground;
+@define-color text_dim    alpha(@foreground, 0.58);
+@define-color accent      @primary;
+@define-color accent_hi   @secondary;
+@define-color on_accent   @on_primary;
+@define-color glass       alpha(@background, 0.34);
+@define-color glass_deep  alpha(@background, 0.78);
+@define-color glass_chip  alpha(@foreground, 0.06);
+@define-color glass_hover alpha(@foreground, 0.11);
+@define-color glass_edge  alpha(@foreground, 0.20);
+@define-color glass_light alpha(@foreground, 0.30);
+@define-color green       @secondary;
+@define-color yellow      @tertiary;
+@define-color red         @error;
+
+/* ---------- Reset ---------- */
+* {
+  font-family: "Adwaita Sans", "JetBrainsMono Nerd Font", "Symbols Nerd Font", "Cantarell", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  border: none;
+  border-radius: 0;
+  min-height: 0;
+  text-shadow: none;
+}
+
+/* ---------- The floating capsule ---------- */
+window#waybar {
+  background: @glass;
+  background-image: linear-gradient(to bottom,
+                                    rgba(255, 255, 255, 0.07),
+                                    rgba(255, 255, 255, 0.015) 45%,
+                                    rgba(0, 0, 0, 0.05));
+  color: @text;
+  border: 1px solid @glass_edge;
+  border-radius: 19px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10),
+              inset 0 -1px 0 rgba(0, 0, 0, 0.25);
+  padding: 0 8px;
+}
+
+/* ---------- Shared chip behaviour ---------- */
+#workspaces,
+#stats,
+#controls,
+#power,
+#mpris,
+#custom-center-date,
+#custom-center-time,
+#custom-center-month,
+#custom-spotify,
+#custom-control-center {
+  margin: 4px 2px;
+  padding: 0 9px;
+  color: @text;
+  background-color: transparent;
+  background-image: none;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  box-shadow: none;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+#stats:hover,
+#controls:hover,
+#power:hover,
+#mpris:hover,
+#custom-center-date:hover,
+#custom-center-time:hover,
+#custom-center-month:hover,
+#custom-spotify:hover,
+#custom-control-center:hover {
+  background-color: @glass_hover;
+  border-color: @glass_edge;
+}
+
+/* ---------- Tooltips ---------- */
+tooltip {
+  background-color: @glass_deep;
+  border: 1px solid @glass_edge;
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+tooltip label {
+  color: @text;
+  padding: 4px 10px;
+}
+
+/* ---------- Workspaces: dots ---------- */
+#workspaces {
+  padding: 0 6px;
+  background-color: @glass_chip;
+  border-color: transparent;
+}
+
+#workspaces button {
+  margin: 3px 1px;
+  padding: 0 6px;
+  min-width: 12px;
+  min-height: 12px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: alpha(@foreground, 0.34);
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+  font-size: 10px;
+  transition: all 220ms ease-in-out;
+}
+
+#workspaces button.empty {
+  color: alpha(@foreground, 0.20);
+}
+
+#workspaces button.visible {
+  color: alpha(@foreground, 0.56);
+}
+
+#workspaces button:hover {
+  color: @text;
+  background-color: @glass_hover;
+  border-color: @glass_edge;
+}
+
+#workspaces button.active {
+  padding: 0 12px;
+  min-width: 24px;
+  color: @on_accent;
+  background-color: alpha(@accent, 0.92);
+  border-color: rgba(255, 255, 255, 0.30);
+  box-shadow: none;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+#workspaces button.urgent {
+  color: @on_accent;
+  background-color: alpha(@red, 0.85);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+/* ---------- Center clock islands ---------- */
+#center-clock {
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+#custom-center-date,
+#custom-center-time,
+#custom-center-month {
+  margin: 0;
+  padding: 0 8px;
+  color: @text;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+#custom-center-date {
+  padding-left: 12px;
+}
+
+#custom-center-month {
+  padding-right: 12px;
+}
+
+#custom-center-time {
+  padding: 0 14px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ---------- Spotify ---------- */
+#mpris {
+  font-size: 14px;
+}
+
+#mpris.playing {
+  color: @text;
+}
+
+#mpris.paused,
+#mpris.stopped {
+  color: @text_dim;
+}
+
+#mpris:hover {
+  color: @accent_hi;
+}
+
+/* ---------- Stats + controls ---------- */
+#stats,
+#controls {
+  padding: 0 6px;
+}
+
+#cpu,
+#temperature,
+#memory,
+#network,
+#bluetooth,
+#pulseaudio,
+#backlight,
+#battery {
+  padding: 0 8px;
+  color: @text;
+  background-color: transparent;
+  border-radius: 9px;
+  transition: color 180ms ease, background-color 180ms ease;
+}
+
+#cpu:hover,
+#temperature:hover,
+#memory:hover,
+#network:hover,
+#bluetooth:hover,
+#pulseaudio:hover,
+#backlight:hover,
+#battery:hover {
+  color: @accent;
+  background-color: @glass_hover;
+}
+
+#temperature.critical {
+  color: @red;
+}
+
+#network.disconnected,
+#bluetooth.off,
+#bluetooth.disabled,
+#pulseaudio.muted {
+  color: @text_dim;
+}
+
+#bluetooth.connected {
+  color: @accent_hi;
+}
+
+#battery.charging,
+#battery.plugged {
+  color: @green;
+}
+
+#battery.warning:not(.charging) {
+  color: @yellow;
+}
+
+#battery.critical:not(.charging) {
+  color: @red;
+  animation-name: blink;
+  animation-duration: 0.8s;
+  animation-timing-function: steps(12);
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+@keyframes blink {
+  to {
+    color: @foreground;
+  }
+}
+
+/* ---------- Control Center trigger ---------- */
+#custom-spotify,
+#custom-control-center {
+  padding: 0 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: @text;
+}
+
+#custom-spotify:hover,
+#custom-control-center:hover {
+  color: @accent_hi;
+}
+
+/* ---------- Power drawer ---------- */
+#power {
+  padding: 0 4px;
+}
+
+#custom-power {
+  padding: 0 10px;
+  font-size: 16px;
+  color: @accent;
+  border-radius: 10px;
+  transition: all 180ms ease;
+}
+
+#custom-power:hover {
+  color: @accent_hi;
+  background-color: @glass_hover;
+}
+
+#custom-logout,
+#custom-suspend,
+#custom-reboot,
+#custom-shutdown {
+  padding: 0 10px;
+  min-width: 16px;
+  color: @text_dim;
+  background-color: transparent;
+  border-radius: 9px;
+  transition: color 180ms ease, background-color 180ms ease;
+}
+
+#custom-logout:hover,
+#custom-suspend:hover,
+#custom-reboot:hover {
+  color: @foreground;
+  background-color: @glass_hover;
+}
+
+#custom-shutdown {
+  color: alpha(@red, 0.85);
+}
+
+#custom-shutdown:hover {
+  color: @red;
+  background-color: alpha(@red, 0.16);
+}

@@ -1,0 +1,116 @@
+// ~/.config/waybar/config.jsonc  —  "separate boxes" variant
+// Every element is its own box hanging from the top edge of the screen.
+{
+  // ───────────── BAR ─────────────
+  "layer": "top",
+  "position": "top",
+  "height": 32,
+  "margin": "0",             // flush with top, left and right edges
+  "spacing": 6,              // gap between boxes inside the same section
+  "exclusive": true,
+  "gtk-layer-shell": true,
+  "reload_style_on_change": true,
+
+  // ───────────── LAYOUT ─────────────
+  // LEFT   : [ logo ] [ ▾ ]
+  // CENTER : [ 2 ] [ 1 ]          (inactive: number, active: app icon)
+  // RIGHT  : [ 09:42 ] [ PM ]
+  "modules-left":   ["custom/logo", "custom/dropdown"],
+  "modules-center": ["hyprland/workspaces"],
+  "modules-right":  ["clock#time", "clock#ampm"],
+
+  // ───────────── LEFT: LOGO BOX ─────────────
+  "custom/logo": {
+    "format": "\uf303",                  // Arch logo
+    "tooltip": true,
+    "tooltip-format": "Arch Linux"
+    // optional: "on-click": "kitty -e fastfetch --pipe false"
+  },
+
+  // ───────────── LEFT: DROPDOWN BOX ─────────────
+  "custom/dropdown": {
+    "format": "\uf078",                  // chevron-down
+    "tooltip": true,
+    "tooltip-format": "Open menu",
+    "on-click": "~/.config/scripts/dropdown.sh"   // <- put YOUR dropdown command here
+  },
+
+  // ───────────── CENTER: ONE BOX PER WORKSPACE ─────────────
+  // Only workspaces that exist (active, or holding an app) are drawn: there is
+  // no persistent-workspaces list. Inactive boxes show their number; the active
+  // box shows the focused app's glyph instead of the number.
+  //
+  // The markup trick: {icon} opens two <span>s (an outer one for the number and
+  // an inner one for the app glyphs); the literal </span> after {windows}
+  // closes the inner one. Active swaps visibility of the two layers.
+  "hyprland/workspaces": {
+    "format": "{icon}{windows}</span>{id}</span>",
+    "format-icons": {
+      // inactive: outer visible (number), inner hidden (no app glyphs)
+      "default": "<span><span alpha='1' size='1024'>",
+      "empty":   "<span><span alpha='1' size='1024'>",
+      "visible": "<span><span alpha='1' size='1024'>",
+      "urgent":  "<span><span alpha='1' size='1024'>",
+      // active: outer hidden (number hidden), inner visible (app glyph).
+      // The inner span must reset alpha/size, otherwise it inherits the hidden,
+      // 1 pt style from the outer span and the glyph stays invisible.
+      // size is in 1/1024 pt: 16384 = 16 pt ≈ 21 px, clearly larger than the 13 px text.
+      "active":  "<span alpha='1' size='1024'><span alpha='100%' size='16384'>"
+    },
+    "max-windows": 1,                    // only the focused/first app icon
+    // Keep the focused window first in the per-workspace window list, so
+    // max-windows: 1 shows the app actually in use, not whichever opened first.
+    "workspace-taskbar": {
+      "enable": false,
+      "update-active-window": true,
+      "active-window-position": "first"
+    },
+    "window-rewrite-default": "\uf2d0", // fallback for an unknown app
+    // Every rule uses .* around the app names, so Flatpak / reverse-DNS classes
+    // (md.obsidian.Obsidian, org.mozilla.firefox, com.spotify.Client, ...) match
+    // too, not only the bare class name.
+    "window-rewrite": {
+      "class<.*(firefox|librewolf|floorp|zen).*>": "\uf269",
+      "class<.*(chrome|chromium|brave|vivaldi|edge|opera).*>": "\uf268",
+      "class<.*(kitty|alacritty|foot|wezterm|ghostty|konsole|terminal|tilix|terminator|xterm).*>": "\uf120",
+      "class<(st|st-256color)>": "\uf120",
+      "class<.*(code|codium|cursor|zed|jetbrains|sublime).*>": "\uf121",
+      "class<.*(nautilus|thunar|dolphin|nemo|pcmanfm|yazi).*>": "\uf07c",
+      "class<.*spotify.*>": "\uf1bc",
+      "class<.*(discord|vesktop|legcord|armcord|webcord).*>": "\uf1ff",
+      "class<.*telegram.*>": "\uf2c6",
+      "class<.*whatsapp.*>": "\uf232",
+      "class<.*slack.*>": "\uf198",
+      "class<.*(steam|lutris|heroic).*>": "\uf11b",
+      "class<.*(mpv|vlc|celluloid|totem).*>": "\uf008",
+      "class<(obs|obs-studio|com\\.obsproject\\.Studio)>": "\uf03d",
+      "class<.*(zoom|teams|jitsi).*>": "\uf03d",
+      "class<.*(obsidian|logseq|notion|texteditor|gedit|kate|notes).*>": "\uf249",
+      "class<.*(zathura|evince|okular|calibre).*>": "\uf1c1",
+      "class<.*(imv|feh|loupe|eog|gwenview|swayimg).*>": "\uf03e",
+      "class<.*(gimp|krita|inkscape|blender).*>": "\uf1fc",
+      "class<.*(thunderbird|evolution|geary).*>": "\uf0e0",
+      "class<.*(libreoffice|onlyoffice).*>": "\uf02d",
+      "class<.*(pavucontrol|blueman|nm-connection-editor|nwg-look).*>": "\uf013",
+      "class<.*clipboard.*>": "\uf0ea"
+    },
+    "on-click": "activate",
+    "on-scroll-up":   "hyprctl dispatch workspace e-1",
+    "on-scroll-down": "hyprctl dispatch workspace e+1",
+    "all-outputs": false,
+    "show-special": false
+  },
+
+  // ───────────── RIGHT: TIME BOX ─────────────
+  "clock#time": {
+    "format": "{:%I:%M}",                // 12h time, no icon, no AM/PM here
+    "tooltip-format": "<big>{:%A, %d %B %Y}</big>\n<tt>{calendar}</tt>",
+    "calendar": { "mode": "month", "format": { "today": "<b><u>{}</u></b>" } }
+  },
+
+  // ───────────── RIGHT: AM/PM BOX ─────────────
+  "clock#ampm": {
+    "format": "{:%p}",                   // AM or PM only
+    "tooltip": false
+  }
+}

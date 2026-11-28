@@ -1,0 +1,287 @@
+// ~/.config/waybar/config
+//
+// "Eli" style: every module is its own rounded pill, app-icon workspaces, an app drawer
+// and Spotify controls. Layout:
+//   left   : workspaces · Spotify (prev / play / next + title)
+//   center : clock (click opens the calendar/timer/alarm dropdown)
+//   right  : cpu·temp·mem | battery·power mode | Control Center | Arch
+//
+// Needs: a Nerd Font, playerctl, jq, and (optional) pavucontrol blueman btop kitty wlogout wofi/rofi.
+{
+  "layer": "top",
+  "position": "top",
+  "height": 32,
+  "margin-top": 1,
+  "margin-left": 8,
+  "margin-right": 8,
+  "spacing": 0,
+  "reload_style_on_change": true,
+
+  "modules-left": ["group/workspaces", "mpris"],
+  "modules-center": ["custom/clock"],
+  "modules-right": [
+    "group/stats",
+    "battery",
+    "power-profiles-daemon",
+    "custom/control-center",
+    "custom/arch"
+  ],
+
+  "group/stats": {
+    "orientation": "horizontal",
+    "modules": ["cpu", "temperature", "memory"]
+  },
+
+  "group/workspaces": {
+    "orientation": "horizontal",
+    "modules": [
+      "custom/workspace-1",
+      "custom/workspace-2",
+      "custom/workspace-3",
+      "custom/workspace-4",
+      "custom/workspace-5",
+      "custom/workspace-6",
+      "custom/workspace-7",
+      "custom/workspace-8",
+      "custom/workspace-9",
+      "custom/workspace-10",
+      "custom/workspace-watcher"
+    ]
+  },
+
+  "custom/workspace-1": {
+    "exec": "bash ~/.config/waybar/scripts/workspace-status.sh 1",
+    "return-type": "json",
+    "signal": 8,
+    "hide-empty-text": true,
+    "on-click": "hyprctl dispatch workspace 1",
+    "on-scroll-up": "hyprctl dispatch workspace e+1",
+    "on-scroll-down": "hyprctl dispatch workspace e-1"
+  },
+  "custom/workspace-2": {
+    "exec": "bash ~/.config/waybar/scripts/workspace-status.sh 2",
+    "return-type": "json",
+    "signal": 8,
+    "hide-empty-text": true,
+    "on-click": "hyprctl dispatch workspace 2",
+    "on-scroll-up": "hyprctl dispatch workspace e+1",
+    "on-scroll-down": "hyprctl dispatch workspace e-1"
+  },
+  "custom/workspace-3": {
+    "exec": "bash ~/.config/waybar/scripts/workspace-status.sh 3",
+    "return-type": "json",
+    "signal": 8,
+    "hide-empty-text": true,
+    "on-click": "hyprctl dispatch workspace 3",
+    "on-scroll-up": "hyprctl dispatch workspace e+1",
+    "on-scroll-down": "hyprctl dispatch workspace e-1"
+  },
+  "custom/workspace-4": {
+    "exec": "bash ~/.config/waybar/scripts/workspace-status.sh 4",
+    "return-type": "json",
+    "signal": 8,
+    "hide-empty-text": true,
+    "on-click": "hyprctl dispatch workspace 4",
+    "on-scroll-up": "hyprctl dispatch workspace e+1",
+    "on-scroll-down": "hyprctl dispatch workspace e-1"
+  },
+  "custom/workspace-5": {
+    "exec": "bash ~/.config/waybar/scripts/workspace-status.sh 5",
+    "return-type": "json",
+    "signal": 8,
+    "hide-empty-text": true,
+    "on-click": "hyprctl dispatch workspace 5",
+    "on-scroll-up": "hyprctl dispatch workspace e+1",
+    "on-scroll-down": "hyprctl dispatch workspace e-1"
+  },
+  "custom/workspace-6": {
+    "exec": "bash ~/.config/waybar/scripts/workspace-status.sh 6",
+    "return-type": "json",
+    "signal": 8,
+    "hide-empty-text": true,
+    "on-click": "hyprctl dispatch workspace 6",
+    "on-scroll-up": "hyprctl dispatch workspace e+1",
+    "on-scroll-down": "hyprctl dispatch workspace e-1"
+  },
+  "custom/workspace-7": {
+    "exec": "bash ~/.config/waybar/scripts/workspace-status.sh 7",
+    "return-type": "json",
+    "signal": 8,
+    "hide-empty-text": true,
+    "on-click": "hyprctl dispatch workspace 7",
+    "on-scroll-up": "hyprctl dispatch workspace e+1",
+    "on-scroll-down": "hyprctl dispatch workspace e-1"
+  },
+  "custom/workspace-8": {
+    "exec": "bash ~/.config/waybar/scripts/workspace-status.sh 8",
+    "return-type": "json",
+    "signal": 8,
+    "hide-empty-text": true,
+    "on-click": "hyprctl dispatch workspace 8",
+    "on-scroll-up": "hyprctl dispatch workspace e+1",
+    "on-scroll-down": "hyprctl dispatch workspace e-1"
+  },
+  "custom/workspace-9": {
+    "exec": "bash ~/.config/waybar/scripts/workspace-status.sh 9",
+    "return-type": "json",
+    "signal": 8,
+    "hide-empty-text": true,
+    "on-click": "hyprctl dispatch workspace 9",
+    "on-scroll-up": "hyprctl dispatch workspace e+1",
+    "on-scroll-down": "hyprctl dispatch workspace e-1"
+  },
+  "custom/workspace-10": {
+    "exec": "bash ~/.config/waybar/scripts/workspace-status.sh 10",
+    "return-type": "json",
+    "signal": 8,
+    "hide-empty-text": true,
+    "on-click": "hyprctl dispatch workspace 10",
+    "on-scroll-up": "hyprctl dispatch workspace e+1",
+    "on-scroll-down": "hyprctl dispatch workspace e-1"
+  },
+  "custom/workspace-watcher": {
+    "exec": "python3 ~/.config/waybar/scripts/workspace-events.py",
+    "format": "",
+    "tooltip": false
+  },
+
+  // ── Spotify ───────────────────────────────────────────────────────────────
+  // All of this hides itself when Spotify is not running.
+  // Scroll over the play button or the title to change Spotify's own volume.
+  "group/spotify": {
+    "orientation": "horizontal",
+    "modules": ["custom/sp-prev", "custom/sp-toggle", "custom/sp-next"]
+  },
+
+  "custom/sp-prev": {
+    "exec": "echo x",
+    "exec-if": "playerctl -p spotify status",
+    "interval": 2,
+    "format": "󰒮",
+    "tooltip": false,
+    "on-click": "playerctl -p spotify previous"
+  },
+
+  "custom/sp-toggle": {
+    "exec": "bash -c 's=$(playerctl -p spotify status 2>/dev/null); case $s in Playing) a=playing;; Paused) a=paused;; *) a=stopped;; esac; echo \"{\\\"alt\\\":\\\"$a\\\",\\\"class\\\":\\\"$a\\\"}\"'",
+    "exec-if": "playerctl -p spotify status",
+    "return-type": "json",
+    "interval": 1,
+    "format": "{icon}",
+    "format-icons": { "playing": "󰏤", "paused": "󰐊", "stopped": "󰐊" },
+    "tooltip": false,
+    "on-click": "playerctl -p spotify play-pause",
+    "on-scroll-up": "playerctl -p spotify volume 0.05+",
+    "on-scroll-down": "playerctl -p spotify volume 0.05-"
+  },
+
+  "custom/sp-next": {
+    "exec": "echo x",
+    "exec-if": "playerctl -p spotify status",
+    "interval": 2,
+    "format": "󰒭",
+    "tooltip": false,
+    "on-click": "playerctl -p spotify next"
+  },
+
+  "mpris": {
+    "player": "spotify",
+    "format": "<span size='14000'></span>  {title}",
+    "format-paused": "<span size='14000'></span>  {title}",
+    "format-stopped": "",
+    "title-len": 20,
+    "ellipsis": "…",
+    "max-length": 24,
+    "tooltip-format": "{artist} — {title}\n{album}\n\nscroll: Spotify volume",
+    "on-click": "playerctl -p spotify play-pause",
+    "on-scroll-up": "playerctl -p spotify volume 0.05+",
+    "on-scroll-down": "playerctl -p spotify volume 0.05-"
+  },
+
+  // ── Clock ─────────────────────────────────────────────────────────────────
+  // left click: open the calendar/timer/alarm dropdown
+  // right click: switch between 12-hour and 24-hour time
+  "custom/clock": {
+    "exec": "bash ~/.config/waybar/scripts/classic-clock.sh",
+    "interval": 1,
+    "signal": 9,
+    "format": "{}",
+    "tooltip": false,
+    "on-click": "$HOME/.local/bin/macos-calendar-toggle",
+    "on-click-right": "bash ~/.config/waybar/scripts/toggle-time-format.sh"
+  },
+
+  // ── System stats ──────────────────────────────────────────────────────────
+  "cpu": {
+    "interval": 2,
+    "format": "󰻠 {usage}%",
+    "states": { "warning": 70, "critical": 90 },
+    "on-click": "kitty -e btop"
+  },
+
+  // Uses thermal_zone0 by default, which is fine on most laptops. To pin it to
+  // the real CPU sensor, uncomment ONE of these (Intel shown):
+  //   "hwmon-path-abs": "/sys/devices/platform/coretemp.0/hwmon",
+  //   "input-filename": "temp1_input",
+  "temperature": {
+    "interval": 3,
+    "critical-threshold": 85,
+    "format": "󰔏 {temperatureC}°C",
+    "on-click": "kitty -e btop"
+  },
+
+  "memory": {
+    "interval": 5,
+    "format": "󰍛 {percentage}%",
+    "states": { "warning": 75, "critical": 90 },
+    "tooltip-format": "{used:0.1f} GiB of {total:0.1f} GiB\nSwap {swapUsed:0.1f} / {swapTotal:0.1f} GiB",
+    "on-click": "kitty -e btop"
+  },
+
+  // Hides itself on desktops.
+  "battery": {
+    "interval": 30,
+    "states": { "warning": 25, "critical": 12 },
+    "format": "{icon} {capacity}%",
+    "format-charging": "󰂄 {capacity}%",
+    "format-plugged": "󰚥 {capacity}%",
+    "format-icons": [
+      "󰁺", "󰁻", "󰁼", "󰁽", "󰁾",
+      "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"
+    ],
+    "tooltip-format": "{timeTo}\n{power:.1f} W"
+  },
+
+  // ── System controls ───────────────────────────────────────────────────────
+  "power-profiles-daemon": {
+    "format": "{icon}",
+    "tooltip-format": "Power mode: {profile}\nClick to cycle profiles",
+    "format-icons": {
+      "performance": "",
+      "balanced": "󰗑",
+      "power-saver": "",
+      "default": "󰐥"
+    }
+  },
+
+  // ── Arch ────────────────────────────────────────────────────────────────
+  // click: open the power menu
+  "custom/arch": {
+    "exec": "bash -c '. /etc/os-release 2>/dev/null; printf '\\''{\"text\":\"x\",\"tooltip\":\"%s\"}\\n'\\'' \"${PRETTY_NAME:-Arch Linux}\"'",
+    "return-type": "json",
+    "interval": "once",
+    "format": "",
+    "tooltip": "Power menu (Super+L)",
+    "on-click": "$HOME/.config/wlogout/launch.sh"
+  },
+
+  // --- Control Center -----------------------------------------------------
+  // Wi-Fi / Bluetooth / sound / brightness / notifications live in this panel.
+  "custom/control-center": {
+    "format": "{}",
+    "exec": "printf '\uf035'",
+    "tooltip": false,
+    "interval": "once",
+    "on-click": "$HOME/.local/bin/macos-control-center-toggle"
+  }
+}

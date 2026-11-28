@@ -1,0 +1,77 @@
+// mono2 — "hanging islands" bar: three islands, powerline caps as cut corners.
+//
+// This is the downloaded alternative to monowaybar. It keeps the same idea
+// (three islands, no bar margin, flush with the top/left/right screen edges)
+// but shapes the cut with Nerd Font powerline glyphs instead of border-radius.
+//
+// Apply:  waybar-theme --set mono2
+// Reload: waybar-theme --restart   (or: killall -SIGUSR2 waybar)
+//
+// The caps are separate modules glued to the island edges, so the bar itself
+// is invisible and every visible edge is either an island or a cap.
+{
+  // ───────────── BAR ─────────────
+  "layer": "top",
+  "position": "top",
+  "height": 32,
+  "margin": "0",
+  "spacing": 0,             // islands are separated by the caps, not by the bar
+  "exclusive": true,
+  "gtk-layer-shell": true,
+  "reload_style_on_change": true,
+
+  // ───────────── LAYOUT ─────────────
+  // LEFT   : [ logo ▾ ]◤
+  // CENTER : ◥[ 1 2 3 4 5 ]◤
+  // RIGHT  : ◥[ 󰅐 09:42 PM ]
+  "modules-left":   ["custom/menu", "custom/cap-l-end"],
+  "modules-center": ["custom/cap-c-start", "hyprland/workspaces", "custom/cap-c-end"],
+  "modules-right":  ["custom/cap-r-start", "clock"],
+
+  // ───────────── CAPS (the cut corners) ─────────────
+  // Powerline glyphs glued to the island edges. The glyphs are JSON \u
+  // escapes so they survive any editor; style.css colours them like the
+  // island fill, so they read as a diagonal continuation of the island.
+  //   \ue0be : cap on the left side of an island (flat edge on the right)
+  //   \ue0bc : cap on the right side of an island (flat edge on the left)
+  "custom/cap-l-end":   { "format": "\ue0bc", "tooltip": false },
+  "custom/cap-c-start": { "format": "\ue0be", "tooltip": false },
+  "custom/cap-c-end":   { "format": "\ue0bc", "tooltip": false },
+  "custom/cap-r-start": { "format": "\ue0be", "tooltip": false },
+
+  // ───────────── LEFT: ARCH LOGO + DROPDOWN ARROW ─────────────
+  "custom/menu": {
+    "format": "\uf303  \uf078",
+    "tooltip": true,
+    "tooltip-format": "Open menu",
+    // After a theme switch this lives at ~/.config/waybar/scripts/dropdown.sh.
+    // Point it anywhere else (for example ~/.config/scripts/dropdown.sh) if
+    // you keep one global dropdown command instead of a per-theme one.
+    "on-click": "~/.config/waybar/scripts/dropdown.sh"
+  },
+
+  // ───────────── CENTER: WORKSPACES ─────────────
+  "hyprland/workspaces": {
+    "format": "{id}",                 // numbers; {id} = workspace number
+    // Dots: set "format": "{icon}" and uncomment this block.
+    //   "format-icons": {
+    //     "default": "\uf111",
+    //     "active":  "\uf111",
+    //     "urgent":  "\uf111"
+    //   },
+    "persistent-workspaces": { "*": 5 },   // always draw 1-5
+    "on-click": "activate",
+    "on-scroll-up":   "hyprctl dispatch workspace e-1",
+    "on-scroll-down": "hyprctl dispatch workspace e+1",
+    "all-outputs": false,
+    "show-special": false
+  },
+
+  // ───────────── RIGHT: CLOCK ─────────────
+  "clock": {
+    "format": "\uf017  {:%I:%M %p}",
+    "format-alt": "\uf017  {:%H:%M}",
+    "tooltip-format": "<big>{:%A, %d %B %Y}</big>\n<tt>{calendar}</tt>",
+    "calendar": { "mode": "month", "format": { "today": "<b><u>{}</u></b>" } }
+  }
+}

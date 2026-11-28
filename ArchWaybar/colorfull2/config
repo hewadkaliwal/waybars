@@ -1,0 +1,356 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 41,
+    "spacing": 2,
+    "modules-left": [
+        "group/workspaces"
+    ],
+    "modules-center": [
+        "group/center-time"
+    ],
+    "modules-right": [
+        "custom/control-center",
+        "custom/arch"
+    ],
+    "clock": {
+        "interval": 1,
+        "format": "{:%I:%M}",
+        "tooltip-format": "<tt><small>{calendar}</small></tt>",
+        "calendar": {
+            "mode": "month",
+            "weeks-pos": "right",
+            "on-scroll": 1,
+            "format": {
+                "months": "<b>{}</b>",
+                "weekdays": "{}",
+                "weeks": "<small>W{}</small>",
+                "days": "{}",
+                "today": "<b><u>{}</u></b>"
+            }
+        },
+        "on-click": "$HOME/.local/bin/macos-calendar-toggle",
+        "on-click-right": "bash ~/.config/waybar/scripts/toggle-time-format.sh",
+        "actions": {
+            "on-scroll-up": "shift_up",
+            "on-scroll-down": "shift_down"
+        },
+        "format-alt": "{:%I:%M}"
+    },
+    "custom/control-center": {
+        "format": "{}",
+        "tooltip": false,
+        "on-click": "$HOME/.local/bin/macos-control-center-toggle",
+        "exec": "printf '\uf009'",
+        "interval": "once"
+    },
+    "custom/arch": {
+        "format": "\uf303",
+        "tooltip": "Power menu (Super+L)",
+        "on-click": "$HOME/.config/wlogout/launch.sh"
+    },
+    "custom/system": {
+        "format": "{}",
+        "exec": "~/.config/waybar/scripts/system-status.sh",
+        "interval": 2,
+        "return-type": "json",
+        "tooltip": true,
+        "escape": true
+    },
+    "group/system": {
+        "orientation": "horizontal",
+        "modules": [
+            "custom/system",
+            "custom/network",
+            "power-profiles-daemon"
+        ]
+    },
+    "custom/network": {
+        "format": "{}",
+        "exec": "~/.config/waybar/scripts/network-status.sh",
+        "interval": 3,
+        "signal": 8,
+        "return-type": "json",
+        "on-click": "~/.config/waybar/scripts/network-toggle.sh",
+        "on-click-right": "~/.config/ml4w/scripts/ml4w-toggle-nmapplet toggle",
+        "tooltip": true,
+        "escape": true
+    },
+    "pulseaudio": {
+        "format": "{icon} {volume}%",
+        "format-muted": "\udb81\udf5f muted",
+        "format-bluetooth": "{icon} {volume}% \uf294",
+        "format-bluetooth-muted": "\udb81\udf5f muted \uf294",
+        "format-icons": {
+            "default": [
+                "\uf026",
+                "\uf027",
+                "\uf028"
+            ]
+        },
+        "scroll-step": 1,
+        "on-click": "pavucontrol",
+        "on-click-right": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
+        "tooltip": true,
+        "tooltip-format": "Volume: {volume}%\nScroll: change volume\nLeft click: audio settings\nRight click: mute"
+    },
+    "backlight": {
+        "format": "{icon} {percent}%",
+        "format-icons": [
+            "\udb80\udcde",
+            "\udb80\udcdf",
+            "\udb80\udce0"
+        ],
+        "scroll-step": 5,
+        "on-scroll-up": "brightnessctl set 1%+",
+        "on-scroll-down": "brightnessctl set 1%-",
+        "tooltip": true,
+        "tooltip-format": "Brightness: {percent}%\nScroll: change brightness"
+    },
+    "battery": {
+        "interval": 10,
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{icon} {capacity}%",
+        "format-charging": "\udb80\udc84 {capacity}%",
+        "format-plugged": "\udb81\udea5 {capacity}%",
+        "format-icons": [
+            "\udb80\udc7a",
+            "\udb80\udc7b",
+            "\udb80\udc7c",
+            "\udb80\udc7d",
+            "\udb80\udc7e",
+            "\udb80\udc7f",
+            "\udb80\udc80",
+            "\udb80\udc81",
+            "\udb80\udc82",
+            "\udb80\udc79"
+        ],
+        "tooltip": true,
+        "tooltip-format": "{capacity}%\n{time}"
+    },
+    "group/media": {
+        "orientation": "horizontal",
+        "modules": [
+            "pulseaudio",
+            "backlight",
+            "battery"
+        ]
+    },
+    "tray": {
+        "icon-size": 16,
+        "spacing": 8
+    },
+    "group/actions": {
+        "orientation": "horizontal",
+        "modules": [
+            "tray",
+            "custom/notification",
+            "custom/exit"
+        ]
+    },
+    "custom/notification": {
+        "tooltip-format": "Left: Notifications\nRight: Do not disturb",
+        "format": "{icon}",
+        "format-icons": {
+            "notification": "notifications_active",
+            "none": "notifications",
+            "dnd-notification": "do_not_disturb_on",
+            "dnd-none": "do_not_disturb_on",
+            "inhibited-notification": "notification_important",
+            "inhibited-none": "notification_important",
+            "dnd-inhibited-notification": "do_not_disturb_on",
+            "dnd-inhibited-none": "do_not_disturb_on"
+        },
+        "return-type": "json",
+        "exec-if": "which swaync-client",
+        "exec": "swaync-client -swb",
+        "on-click": "swaync-client -t -sw",
+        "on-click-right": "swaync-client -d -sw",
+        "escape": true
+    },
+    "custom/nowplaying": {
+        "exec": "~/.config/ml4w/scripts/ml4w-now-playing",
+        "format": "\uf001  {text}",
+        "return-type": "json",
+        "interval": 1,
+        "escape": true,
+        "hide-empty-text": false,
+        "max-length": 10,
+        "on-click": "playerctl -p spotify play-pause",
+        "on-click-right": "playerctl -p spotify next",
+        "on-click-middle": "playerctl -p spotify previous",
+        "on-scroll-up": "playerctl -p spotify volume 0.05+",
+        "on-scroll-down": "playerctl -p spotify volume 0.05-",
+        "tooltip-format": "Spotify\nLeft: Play/Pause\nRight: Next\nMiddle: Previous\nScroll: Volume"
+    },
+    "wlr/taskbar": {
+        "format": "{icon}",
+        "icon-size": 18,
+        "tooltip-format": "{title}",
+        "on-click": "activate",
+        "on-click-middle": "close",
+        "ignore-list": [
+            "Alacritty"
+        ],
+        "app_ids-mapping": {
+            "firefoxdeveloperedition": "firefox-developer-edition"
+        },
+        "rewrite": {
+            "Firefox Web Browser": "Firefox",
+            "Foot Server": "Terminal"
+        }
+    },
+    "custom/taskbar-arrow": {
+        "format": "\udb80\udd42",
+        "tooltip": false
+    },
+    "group/taskbar": {
+        "orientation": "horizontal",
+        "drawer": {
+            "transition-duration": 300,
+            "click-to-reveal": true
+        },
+        "modules": [
+            "custom/taskbar-arrow",
+            "wlr/taskbar"
+        ]
+    },
+    "custom/ampm": {
+        "exec": "date '+%p'",
+        "interval": 1,
+        "format": "{}",
+        "tooltip": false,
+        "on-click": "$HOME/.local/bin/macos-calendar-toggle"
+    },
+    "group/center-time": {
+        "orientation": "horizontal",
+        "modules": [
+            "clock",
+            "custom/ampm"
+        ]
+    },
+    "group/workspaces": {
+        "orientation": "horizontal",
+        "modules": [
+            "custom/workspace-1",
+            "custom/workspace-2",
+            "custom/workspace-3",
+            "custom/workspace-4",
+            "custom/workspace-5",
+            "custom/workspace-6",
+            "custom/workspace-7",
+            "custom/workspace-8",
+            "custom/workspace-9",
+            "custom/workspace-10",
+            "custom/workspace-watcher"
+        ]
+    },
+    "custom/workspace-1": {
+        "exec": "bash ~/.config/waybar/scripts/workspace-status.sh 1",
+        "return-type": "json",
+        "signal": 8,
+        "hide-empty-text": true,
+        "tooltip": true,
+        "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = 1 })'",
+        "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'",
+        "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'"
+    },
+    "custom/workspace-2": {
+        "exec": "bash ~/.config/waybar/scripts/workspace-status.sh 2",
+        "return-type": "json",
+        "signal": 8,
+        "hide-empty-text": true,
+        "tooltip": true,
+        "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = 2 })'",
+        "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'",
+        "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'"
+    },
+    "custom/workspace-3": {
+        "exec": "bash ~/.config/waybar/scripts/workspace-status.sh 3",
+        "return-type": "json",
+        "signal": 8,
+        "hide-empty-text": true,
+        "tooltip": true,
+        "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = 3 })'",
+        "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'",
+        "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'"
+    },
+    "custom/workspace-4": {
+        "exec": "bash ~/.config/waybar/scripts/workspace-status.sh 4",
+        "return-type": "json",
+        "signal": 8,
+        "hide-empty-text": true,
+        "tooltip": true,
+        "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = 4 })'",
+        "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'",
+        "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'"
+    },
+    "custom/workspace-5": {
+        "exec": "bash ~/.config/waybar/scripts/workspace-status.sh 5",
+        "return-type": "json",
+        "signal": 8,
+        "hide-empty-text": true,
+        "tooltip": true,
+        "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = 5 })'",
+        "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'",
+        "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'"
+    },
+    "custom/workspace-6": {
+        "exec": "bash ~/.config/waybar/scripts/workspace-status.sh 6",
+        "return-type": "json",
+        "signal": 8,
+        "hide-empty-text": true,
+        "tooltip": true,
+        "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = 6 })'",
+        "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'",
+        "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'"
+    },
+    "custom/workspace-7": {
+        "exec": "bash ~/.config/waybar/scripts/workspace-status.sh 7",
+        "return-type": "json",
+        "signal": 8,
+        "hide-empty-text": true,
+        "tooltip": true,
+        "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = 7 })'",
+        "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'",
+        "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'"
+    },
+    "custom/workspace-8": {
+        "exec": "bash ~/.config/waybar/scripts/workspace-status.sh 8",
+        "return-type": "json",
+        "signal": 8,
+        "hide-empty-text": true,
+        "tooltip": true,
+        "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = 8 })'",
+        "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'",
+        "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'"
+    },
+    "custom/workspace-9": {
+        "exec": "bash ~/.config/waybar/scripts/workspace-status.sh 9",
+        "return-type": "json",
+        "signal": 8,
+        "hide-empty-text": true,
+        "tooltip": true,
+        "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = 9 })'",
+        "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'",
+        "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'"
+    },
+    "custom/workspace-10": {
+        "exec": "bash ~/.config/waybar/scripts/workspace-status.sh 10",
+        "return-type": "json",
+        "signal": 8,
+        "hide-empty-text": true,
+        "tooltip": true,
+        "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = 10 })'",
+        "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'",
+        "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'"
+    },
+    "custom/workspace-watcher": {
+        "exec": "python3 ~/.config/waybar/scripts/workspace-events.py",
+        "format": "",
+        "tooltip": false
+    }
+}

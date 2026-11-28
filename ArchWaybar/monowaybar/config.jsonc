@@ -1,0 +1,92 @@
+// monowaybar — a minimalist bar of three floating islands with cut corners.
+//
+// Apply:   waybar-theme --set monowaybar
+// Reload:  waybar-theme --restart   (or: killall -SIGUSR2 waybar)
+//
+// The bar window itself is fully transparent; only the three islands paint.
+// The bar has no outer margin, so the left island starts at x = 0, the right
+// island ends at the right screen edge, and all three are flush with the top
+// edge — the islands read as tabs growing out of the screen frame.
+//
+// Geometry: the bar is 36 px tall. Each island is 34 px of content plus a
+// 1 px border on top and bottom = 36 px, so it spans the full bar height.
+{
+  // Draw above normal windows, reserve screen space so maximised windows do
+  // not slide under the bar, and reload the stylesheet automatically while
+  // editing it.
+  "layer": "top",
+  "position": "top",
+  "height": 36,
+  "margin-top": 0,
+  "margin-left": 0,
+  "margin-right": 0,
+  "spacing": 8,
+  "exclusive": true,
+  "reload_style_on_change": true,
+
+  // Three islands, one module each. Keeping a single module per island means
+  // the island is also one hover surface, so CSS can style it as a whole.
+  "modules-left": ["custom/menu"],
+  "modules-center": ["hyprland/workspaces"],
+  "modules-right": ["clock"],
+
+  // --- Left island: Arch mark + chevron ------------------------------------
+  // Both glyphs live in one label: U+F303 (Arch) in the accent colour and a
+  // dimmed U+F078 (chevron-down) right next to it. They are written as JSON
+  // \u escapes, not literal characters, so any editor or copy keeps them.
+  // Colours come from CSS, not from markup, so a palette swap in theme.css
+  // needs no edit here.
+  // Click = the Hymission orb dropdown (same menu as Super+R) through a
+  // one-line wrapper, so the real command is in one obvious place:
+  // ~/.config/waybar/scripts/dropdown.sh
+  "custom/menu": {
+    "format": "\uf303  <span alpha='55%'>\uf078</span>",
+    "tooltip": true,
+    "tooltip-format": "Open menu",
+    "on-click": "~/.config/waybar/scripts/dropdown.sh",
+    "on-click-right": "~/.config/waybar/scripts/dropdown.sh"
+  },
+
+  // --- Centre island: workspaces 1-5 --------------------------------------
+  // Numbers are shown by default (sharp and easy to read inside the pill).
+  // DOTS ALTERNATIVE: replace the whole "format-icons" block below with this
+  // (the CSS stays unchanged, the active pill still grows):
+  //
+  //   "format-icons": {
+  //     "1": "●", "2": "●", "3": "●", "4": "●", "5": "●",
+  //     "active": "●", "default": "●"
+  //   },
+  "hyprland/workspaces": {
+    "format": "{icon}",
+    "format-icons": {
+      "1": "1",
+      "2": "2",
+      "3": "3",
+      "4": "4",
+      "5": "5"
+    },
+    // Always draw 1-5, even when empty, so the island never changes width.
+    "persistent-workspaces": {
+      "*": [1, 2, 3, 4, 5]
+    },
+    "all-outputs": true,
+    "show-special": false,
+    // Left click switches to the workspace under the cursor.
+    "on-click": "activate",
+    // Scroll cycles through workspaces that already exist.
+    "on-scroll-up": "hyprctl dispatch workspace e+1",
+    "on-scroll-down": "hyprctl dispatch workspace e-1"
+  },
+
+  // --- Right island: clock -------------------------------------------------
+  // 12-hour time with a small clock glyph (U+F017, also a JSON escape). The
+  // tooltip shows the full date on the first line and a month calendar below
+  // it. Left click opens the same dropdown as the left island.
+  "clock": {
+    "format": "\uf017  {:%I:%M %p}",
+    "format-alt": "\uf017  {:%H:%M}",
+    "tooltip": true,
+    "tooltip-format": "{:%A, %d %B %Y}\n\n{calendar}",
+    "on-click": "~/.config/waybar/scripts/dropdown.sh"
+  }
+}

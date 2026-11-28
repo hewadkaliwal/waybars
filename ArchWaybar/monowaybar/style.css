@@ -1,0 +1,251 @@
+/* monowaybar — three islands, cut corners, minimalist dark.
+ *
+ * Shape: Approach B — asymmetric border-radius. The shorthand
+ *   border-radius: 0 14px 0 14px;
+ * is TL / TR / BR / BL, so the top-left and bottom-right corners are square
+ * (the "cut") and the other two are rounded. GTK3 has no clip-path, so this is
+ * the only shape primitive that survives Waybar's CSS parser.
+ *
+ * Approach A (powerline glyph caps) is documented at the bottom of this file:
+ * it needs free space on both sides of an island, which this bar deliberately
+ * does not have because the islands touch the screen edges.
+ *
+ * Colours live in theme.css. Edit that file, not this one.
+ */
+
+@import "theme.css";
+
+/* ---------- Reset ---------------------------------------------------------
+ * Waybar adds default borders/padding to several widgets. Zero everything
+ * first, then build up. font-weight 600 and 13 px are the bar's identity. */
+* {
+  font-family: "JetBrainsMono Nerd Font", "Symbols Nerd Font", monospace;
+  font-size: 13px;
+  font-weight: 600;
+  border: none;
+  border-radius: 0;
+  min-height: 0;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  text-shadow: none;
+}
+
+/* ---------- The window ----------------------------------------------------
+ * Fully transparent: the islands are the only painted surfaces. No outer
+ * padding, so the left island can start at x = 0 and the right island can end
+ * at the right screen edge. */
+window#waybar {
+  background: transparent;
+  background-image: none;
+  color: @mb_text;
+  border: none;
+  box-shadow: none;
+}
+
+/* The three layout groups carry no chrome of their own. */
+#modules-left,
+#modules-center,
+#modules-right {
+  padding: 0;
+  margin: 0;
+}
+
+/* ---------- Island base ---------------------------------------------------
+ * One module per island, all sharing this block. 34 px content + 1 px border
+ * top/bottom = 36 px, exactly the bar height, so the islands are flush with
+ * the top edge of the screen.
+ *
+ * The glow is inset because an outer box-shadow would be clipped by the
+ * 36 px tall layer surface. If you shrink the islands (add margin: 4px 0),
+ * switch box-shadow to an outer glow such as 0 0 10px @mb_glow. */
+#custom-menu,
+#workspaces,
+#clock {
+  background-color: @mb_bg;
+  border: 1px solid @mb_border;
+  border-radius: 0 14px 0 14px;
+  padding: 0 14px;
+  min-height: 34px;
+  color: @mb_text;
+  transition: background-color 200ms ease, border-color 200ms ease,
+              color 200ms ease, box-shadow 200ms ease;
+}
+
+/* Hover: lift the surface a little and light the hairline border. */
+#custom-menu:hover,
+#workspaces:hover,
+#clock:hover {
+  background-color: @mb_bg_hover;
+  border-color: @mb_border_hi;
+  box-shadow: inset 0 0 12px @mb_glow;
+}
+
+/* ---------- Left island: Arch mark + chevron ------------------------------
+ * The whole island wears the accent colour; the chevron is dimmed with the
+ * pango alpha in config.jsonc. Hover brightens the accent but keeps the
+ * chevron one step behind it. Both glyphs inherit the 13 px size above. */
+#custom-menu {
+  color: @mb_accent;
+}
+
+#custom-menu:hover {
+  color: @mb_accent_hi;
+}
+
+/* ---------- Centre island: workspaces -------------------------------------
+ * The island background comes from the shared block above; only the buttons
+ * inside need styling. States, from Waybar:
+ *   .active   current workspace
+ *   .occupied has windows
+ *   .empty    persistent but unused
+ *   .urgent   a window asked for attention
+ *   .visible  shown on another monitor (unused with one output) */
+#workspaces button {
+  background: transparent;
+  background-image: none;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  padding: 0 6px;
+  margin: 4px 1px;
+  min-width: 16px;
+  color: @mb_text_mid;
+  font-size: 13px;
+  box-shadow: none;
+  transition: all 200ms ease;
+}
+
+/* Occupied: normal text colour. */
+#workspaces button.occupied {
+  color: @mb_text;
+}
+
+/* Empty: dimmed to roughly 35 %, quiet but still clickable. */
+#workspaces button.empty {
+  color: @mb_text_dim;
+}
+
+/* Hovering a workspace previews the switch without moving the bar. */
+#workspaces button:hover {
+  color: @mb_text;
+  background-color: rgba(255, 255, 255, 0.07);
+  border-color: @mb_border;
+}
+
+/* Active: accent pill, dark text for contrast, slightly wider than the rest.
+ * The extra padding is what makes it read as a "pill" rather than a chip. */
+#workspaces button.active {
+  color: @mb_on_accent;
+  background-color: @mb_accent;
+  border-color: transparent;
+  padding: 0 10px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+
+#workspaces button.active:hover {
+  color: @mb_on_accent;
+  background-color: @mb_accent_hi;
+}
+
+/* Urgent: soft pink pulse. If your GTK build ignores @keyframes, the static
+ * background below still marks the workspace clearly. */
+#workspaces button.urgent {
+  color: @mb_on_accent;
+  background-color: @mb_urgent;
+  animation: mb-urgent 1.1s ease-in-out infinite alternate;
+}
+
+@keyframes mb-urgent {
+  from {
+    background-color: rgba(243, 139, 168, 0.55);
+  }
+  to {
+    background-color: @mb_urgent;
+  }
+}
+
+/* ---------- Right island: clock ------------------------------------------- */
+#clock {
+  color: @mb_text;
+}
+
+/* ---------- Tooltips ------------------------------------------------------
+ * Used by the left island ("Open menu") and the clock's date + calendar. */
+tooltip {
+  background-color: rgba(12, 13, 18, 0.96);
+  border: 1px solid @mb_border;
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+tooltip label {
+  color: @mb_text;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* ---------- Tweaks --------------------------------------------------------
+ * Everything below is a knob, not a requirement. Change one line at a time:
+ *
+ *   corner size      border-radius: 0 Npx 0 Npx  (island block, N = 14)
+ *                    0 = hard cut, no rounding at all
+ *   corner style     swap to 0 Npx 0 0 for a single cut bottom-right,
+ *                    or Npx 0 Npx 0 to flip the cut to top-right/bottom-left
+ *   island width     padding: 0 Npx               (island block, N = 14)
+ *   island gap       "spacing": N in config.jsonc  (N = 8)
+ *   bar height       "height": N in config.jsonc   (N = 36)
+ *                    and min-height: N-2 in the island block, so the island
+ *                    still spans the full bar and stays flush with the top
+ *   island alpha     @mb_bg / @mb_bg_hover in theme.css
+ *   accent           the four mb_accent lines in theme.css (palette list there)
+ *   hover edge       @mb_border_hi in theme.css (currently 45 % accent)
+ *   urgent colour    @mb_urgent + the from{} stop of @keyframes mb-urgent
+ *   text breathing   keep two spaces around the glyphs in config.jsonc;
+ *                    a single space makes the islands noticeably tighter
+ * ------------------------------------------------------------------------- */
+
+/* Approach A lives below as a comment block: it is the alternative shape
+ * language, not a second stylesheet to load. */
+/* ==========================================================================
+ * Approach A — powerline glyph caps (not active)
+ * ==========================================================================
+ * The idea: give each island square sides, then draw a Nerd Font triangle in
+ * the island colour next to it, so the silhouette ends in a diagonal.
+ *
+ * Why it is not used here: the left island starts at x = 0 and the right
+ * island ends at the right screen edge, so their outer caps would sit
+ * off-screen. A cap is only visible when an island has free space on both
+ * sides, i.e. a floating layout. Also, a cap glyph is drawn with the same
+ * rgba() as the island; the anti-aliased seam shows the wallpaper twice and
+ * the two alphas never match exactly.
+ *
+ * To try it on a floating variant:
+ *   1. In config.jsonc add cap modules around each island, e.g.
+ *        "modules-left": ["custom/cap-left", "custom/menu", "custom/cap-right"]
+ *   2. Define them (no script needed). Written as JSON \u escapes, so the
+ *      glyphs survive copy/paste:
+ *        "custom/cap-left":  { "format": "\ue0b2" },
+ *        "custom/cap-right": { "format": "\ue0b0" }
+ *      U+E0B2 points left, U+E0B0 points right.
+ *   3. Use this CSS instead of the island block above:
+ *
+ *      #custom-menu, #workspaces, #clock {
+ *        border-radius: 0;                    // square, caps do the shaping
+ *        margin: 0 4px;                       // space for the caps
+ *      }
+ *      #custom-cap-left, #custom-cap-right {
+ *        color: @mb_bg;                       // same as the island fill
+ *        background: transparent;
+ *        font-size: 36px;                     // match the bar height
+ *        padding: 0;
+ *      }
+ *
+ * The caps must be the island colour, so they inherit the same 0.85 alpha.
+ * Where a cap meets the island the two anti-aliased edges overlap: the seam
+ * shows the wallpaper through both and can look 1 px lighter. That is the
+ * trade-off, and the second reason Approach B is the default here.
+ *
+ * Approach B is the default because it keeps the requested edge-touching
+ * layout and never depends on glyph metrics.
+ * ========================================================================== */

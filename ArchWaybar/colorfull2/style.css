@@ -1,0 +1,598 @@
+@import "colors.css";
+@import "palette.css";
+* {
+    font-family: "Fira Sans", "JetBrainsMono Nerd Font", "Noto Sans", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+window#waybar {
+    background: transparent;
+    color: @foreground;
+}
+
+.modules-left,
+.modules-center,
+.modules-right {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    margin-top: 2px;
+    margin-bottom: 0;
+    padding: 0;
+}
+
+.modules-left {
+    margin-left: 1px;
+}
+
+.modules-right {
+    margin-right: 1px;
+}
+
+/* ------------------------------------------------------------------
+   Workspaces - colorfull mechanics, colorfull2 original box styling.
+   ------------------------------------------------------------------ */
+
+#workspaces {
+    padding: 0 2px;
+}
+
+#custom-workspace-1 {
+    font-family: "JetBrainsMono Nerd Font";
+    color: @ws1;
+    background: alpha(@ws1, 0.14);
+    border: 2px solid alpha(@ws1, 0.55);
+    border-radius: 8px;
+    padding: 1px 8px 1px 8px;
+    margin: 3px 3px;
+}
+
+#custom-workspace-1:hover {
+    color: #eceff4;
+    background: rgba(20, 24, 30, 0.30);
+    border-color: alpha(@ws1, 0.55);
+}
+
+#custom-workspace-1.active,
+#custom-workspace-1.active-empty {
+    color: @ws1;
+    background: alpha(@ws1, 0.16);
+    border-color: @ws1;
+    font-size: 18px;
+    padding: 2px 15px 2px 5px;
+}
+
+#custom-workspace-2 {
+    font-family: "JetBrainsMono Nerd Font";
+    color: @ws2;
+    background: alpha(@ws2, 0.14);
+    border: 2px solid alpha(@ws2, 0.55);
+    border-radius: 8px;
+    padding: 1px 8px 1px 8px;
+    margin: 3px 3px;
+}
+
+#custom-workspace-2:hover {
+    color: #eceff4;
+    background: rgba(20, 24, 30, 0.30);
+    border-color: alpha(@ws2, 0.55);
+}
+
+#custom-workspace-2.active,
+#custom-workspace-2.active-empty {
+    color: @ws2;
+    background: alpha(@ws2, 0.16);
+    border-color: @ws2;
+    font-size: 18px;
+    padding: 2px 15px 2px 5px;
+}
+
+#custom-workspace-3 {
+    font-family: "JetBrainsMono Nerd Font";
+    color: @ws3;
+    background: alpha(@ws3, 0.14);
+    border: 2px solid alpha(@ws3, 0.55);
+    border-radius: 8px;
+    padding: 1px 8px 1px 8px;
+    margin: 3px 3px;
+}
+
+#custom-workspace-3:hover {
+    color: #eceff4;
+    background: rgba(20, 24, 30, 0.30);
+    border-color: alpha(@ws3, 0.55);
+}
+
+#custom-workspace-3.active,
+#custom-workspace-3.active-empty {
+    color: @ws3;
+    background: alpha(@ws3, 0.16);
+    border-color: @ws3;
+    font-size: 18px;
+    padding: 2px 15px 2px 5px;
+}
+
+#custom-workspace-4 {
+    font-family: "JetBrainsMono Nerd Font";
+    color: @ws4;
+    background: alpha(@ws4, 0.14);
+    border: 2px solid alpha(@ws4, 0.55);
+    border-radius: 8px;
+    padding: 1px 8px 1px 8px;
+    margin: 3px 3px;
+}
+
+#custom-workspace-4:hover {
+    color: #eceff4;
+    background: rgba(20, 24, 30, 0.30);
+    border-color: alpha(@ws4, 0.55);
+}
+
+#custom-workspace-4.active,
+#custom-workspace-4.active-empty {
+    color: @ws4;
+    background: alpha(@ws4, 0.16);
+    border-color: @ws4;
+    font-size: 18px;
+    padding: 2px 15px 2px 5px;
+}
+
+#custom-workspace-5 {
+    font-family: "JetBrainsMono Nerd Font";
+    color: @ws5;
+    background: alpha(@ws5, 0.14);
+    border: 2px solid alpha(@ws5, 0.55);
+    border-radius: 8px;
+    padding: 1px 8px 1px 8px;
+    margin: 3px 3px;
+}
+
+#custom-workspace-5:hover {
+    color: #eceff4;
+    background: rgba(20, 24, 30, 0.30);
+    border-color: alpha(@ws5, 0.55);
+}
+
+#custom-workspace-5.active,
+#custom-workspace-5.active-empty {
+    color: @ws5;
+    background: alpha(@ws5, 0.16);
+    border-color: @ws5;
+    font-size: 18px;
+    padding: 2px 15px 2px 5px;
+}
+
+#custom-workspace-6 {
+    font-family: "JetBrainsMono Nerd Font";
+    color: @ws6;
+    background: alpha(@ws6, 0.14);
+    border: 2px solid alpha(@ws6, 0.55);
+    border-radius: 8px;
+    padding: 1px 8px 1px 8px;
+    margin: 3px 3px;
+}
+
+#custom-workspace-6:hover {
+    color: #eceff4;
+    background: rgba(20, 24, 30, 0.30);
+    border-color: alpha(@ws6, 0.55);
+}
+
+#custom-workspace-6.active,
+#custom-workspace-6.active-empty {
+    color: @ws6;
+    background: alpha(@ws6, 0.16);
+    border-color: @ws6;
+    font-size: 18px;
+    padding: 2px 15px 2px 5px;
+}
+
+#custom-workspace-7 {
+    font-family: "JetBrainsMono Nerd Font";
+    color: @ws7;
+    background: alpha(@ws7, 0.14);
+    border: 2px solid alpha(@ws7, 0.55);
+    border-radius: 8px;
+    padding: 1px 8px 1px 8px;
+    margin: 3px 3px;
+}
+
+#custom-workspace-7:hover {
+    color: #eceff4;
+    background: rgba(20, 24, 30, 0.30);
+    border-color: alpha(@ws7, 0.55);
+}
+
+#custom-workspace-7.active,
+#custom-workspace-7.active-empty {
+    color: @ws7;
+    background: alpha(@ws7, 0.16);
+    border-color: @ws7;
+    font-size: 18px;
+    padding: 2px 15px 2px 5px;
+}
+
+#custom-workspace-8 {
+    font-family: "JetBrainsMono Nerd Font";
+    color: @ws8;
+    background: alpha(@ws8, 0.14);
+    border: 2px solid alpha(@ws8, 0.55);
+    border-radius: 8px;
+    padding: 1px 8px 1px 8px;
+    margin: 3px 3px;
+}
+
+#custom-workspace-8:hover {
+    color: #eceff4;
+    background: rgba(20, 24, 30, 0.30);
+    border-color: alpha(@ws8, 0.55);
+}
+
+#custom-workspace-8.active,
+#custom-workspace-8.active-empty {
+    color: @ws8;
+    background: alpha(@ws8, 0.16);
+    border-color: @ws8;
+    font-size: 18px;
+    padding: 2px 15px 2px 5px;
+}
+
+#custom-workspace-9 {
+    font-family: "JetBrainsMono Nerd Font";
+    color: @ws9;
+    background: alpha(@ws9, 0.14);
+    border: 2px solid alpha(@ws9, 0.55);
+    border-radius: 8px;
+    padding: 1px 8px 1px 8px;
+    margin: 3px 3px;
+}
+
+#custom-workspace-9:hover {
+    color: #eceff4;
+    background: rgba(20, 24, 30, 0.30);
+    border-color: alpha(@ws9, 0.55);
+}
+
+#custom-workspace-9.active,
+#custom-workspace-9.active-empty {
+    color: @ws9;
+    background: alpha(@ws9, 0.16);
+    border-color: @ws9;
+    font-size: 18px;
+    padding: 2px 15px 2px 5px;
+}
+
+#custom-workspace-10 {
+    font-family: "JetBrainsMono Nerd Font";
+    color: @ws10;
+    background: alpha(@ws10, 0.14);
+    border: 2px solid alpha(@ws10, 0.55);
+    border-radius: 8px;
+    padding: 1px 8px 1px 8px;
+    margin: 3px 3px;
+}
+
+#custom-workspace-10:hover {
+    color: #eceff4;
+    background: rgba(20, 24, 30, 0.30);
+    border-color: alpha(@ws10, 0.55);
+}
+
+#custom-workspace-10.active,
+#custom-workspace-10.active-empty {
+    color: @ws10;
+    background: alpha(@ws10, 0.16);
+    border-color: @ws10;
+    font-size: 18px;
+    padding: 2px 15px 2px 5px;
+}
+
+
+#clock {
+    color: @time;
+    background: alpha(@time, 0.14);
+    border: 2px solid alpha(@time, 0.55);
+    border-radius: 8px;
+    padding: 2px 9px;
+    margin: 3px 3px;
+    font-weight: 800;
+}
+
+#custom-ampm {
+    color: @ampm;
+    background: alpha(@ampm, 0.14);
+    border: 2px solid alpha(@ampm, 0.55);
+    border-radius: 8px;
+    padding: 2px 9px;
+    margin: 3px 3px;
+    font-weight: 800;
+}
+
+#clock:hover {
+    background: rgba(20, 24, 30, 0.20);
+    border-radius: 8px;
+}
+
+#custom-system,
+#custom-network,
+#pulseaudio,
+#backlight,
+#battery,
+#tray {
+    padding: 2px 7px;
+    margin: 0;
+    border-radius: 8px;
+    color: #d8dee9;
+}
+
+#custom-system {
+    color: #88c0d0;
+    font-weight: 800;
+}
+
+#custom-network {
+    color: #a3be8c;
+    font-weight: 800;
+    padding-left: 0;
+    padding-right: 8px;
+}
+
+#pulseaudio {
+    color: #88c0d0;
+    font-weight: 800;
+}
+
+#backlight {
+    color: #ebcb8b;
+    font-weight: 800;
+}
+
+#battery {
+    color: #a3be8c;
+    font-weight: 800;
+}
+
+#battery.charging {
+    color: #a3be8c;
+}
+
+#battery.warning {
+    color: #ebcb8b;
+}
+
+#battery.critical {
+    color: #bf616a;
+}
+
+#tray {
+    color: #d8dee9;
+}
+
+tooltip {
+    background: rgba(30, 35, 42, 0.97);
+    border: 1px solid rgba(216, 222, 233, 0.12);
+    border-radius: 10px;
+    padding: 10px;
+}
+
+tooltip label {
+    color: #d8dee9;
+}
+
+#custom-nowplaying {
+    color: #d8dee9;
+    padding: 1px 10px 1px 6px;
+    margin: 3px 3px;
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+#custom-nowplaying:hover {
+    background: rgba(20, 24, 30, 0.20);
+}
+
+/* Notification */
+#custom-notification {
+    font-size: 18px;
+    font-family: "Material Icons", "Fira Sans", "JetBrainsMono Nerd Font", sans-serif;
+    color: #81a1c1;
+    padding: 2px 7px;
+    margin: 0;
+    border-radius: 8px;
+}
+
+/* Notification states */
+#custom-notification.dnd-none,
+#custom-notification.dnd-notification {
+    color: #bf616a;
+}
+
+#custom-notification.inhibited-none,
+#custom-notification.inhibited-notification {
+    color: #ebcb8b;
+}
+
+#custom-notification.dnd-inhibited-none,
+#custom-notification.dnd-inhibited-notification {
+    color: #bf616a;
+}
+
+/* Power */
+#custom-exit {
+    color: #bf616a;
+    padding: 2px 7px;
+    margin: 0;
+    border-radius: 8px;
+}
+
+/* RIGHT SIDE - 3 SEPARATE SECTIONS */
+
+/* System section */
+#custom-system {
+    border: 2px solid alpha(@primary, 0.35);
+    border-right: none;
+    border-radius: 10px 0 0 10px;
+    padding: 2px 4px 2px 8px;
+}
+
+#custom-network {
+    border-top: 2px solid alpha(@primary, 0.35);
+    border-bottom: 2px solid alpha(@primary, 0.35);
+    padding: 2px 4px 2px 0;
+}
+
+#power-profiles-daemon {
+    border: 2px solid alpha(@primary, 0.35);
+    border-left: none;
+    border-radius: 0 10px 10px 0;
+    padding: 2px 8px 2px 4px;
+}
+
+/* Media section */
+#pulseaudio {
+    border: 2px solid alpha(@primary, 0.35);
+    border-right: none;
+    border-radius: 10px 0 0 10px;
+    padding: 2px 4px 2px 8px;
+}
+
+#backlight {
+    border-top: 2px solid alpha(@primary, 0.35);
+    border-bottom: 2px solid alpha(@primary, 0.35);
+    padding: 2px 4px;
+}
+
+#battery {
+    border: 2px solid alpha(@primary, 0.35);
+    border-left: none;
+    border-radius: 0 10px 10px 0;
+    padding: 2px 8px 2px 4px;
+}
+
+/* Actions section */
+#tray {
+    border: 2px solid alpha(@primary, 0.35);
+    border-right: none;
+    border-radius: 10px 0 0 10px;
+    padding: 2px 4px 2px 8px;
+}
+
+#custom-notification {
+    border-top: 2px solid alpha(@primary, 0.35);
+    border-bottom: 2px solid alpha(@primary, 0.35);
+    padding: 2px 4px;
+}
+
+#custom-exit {
+    border: 2px solid alpha(@primary, 0.35);
+    border-left: none;
+    border-radius: 0 10px 10px 0;
+    padding: 2px 8px 2px 4px;
+}
+
+/* RIGHT SIDE - 3 GROUP BACKGROUNDS */
+
+/* System */
+#custom-system,
+#custom-network,
+#power-profiles-daemon {
+    background: rgba(20, 24, 30, 0.45);
+}
+
+/* Media */
+#pulseaudio,
+#backlight,
+#battery {
+    background: rgba(20, 24, 30, 0.45);
+}
+
+/* Actions */
+#tray,
+#custom-notification,
+#custom-exit {
+    background: rgba(20, 24, 30, 0.45);
+}
+
+/* RIGHT SIDE HOVER - KEEP TINT */
+#custom-system:hover,
+#custom-network:hover,
+#power-profiles-daemon:hover,
+#pulseaudio:hover,
+#backlight:hover,
+#battery:hover,
+#tray:hover,
+#custom-notification:hover,
+#custom-exit:hover {
+     background: rgba(20, 24, 30, 0.55);
+}
+
+/* Right-side icon colors */
+
+#custom-system {
+    color: #88c0d0;
+}
+
+#custom-network {
+    color: #a3be8c;
+}
+
+#power-profiles-daemon {
+    color: #ebcb8b;
+}
+
+#pulseaudio {
+    color: #88c0d0;
+}
+
+#backlight {
+    color: #ebcb8b;
+}
+
+#battery {
+    color: #a3be8c;
+}
+
+#tray {
+    color: #b48ead;
+}
+
+#custom-exit {
+    color: #bf616a;
+}
+
+#custom-taskbar-arrow {
+    font-size: 20px;
+    font-weight: bold;
+    color: #88c0d0;
+}
+
+
+
+/* Icon modules use a Nerd Font so the Arch and menu glyphs render. */
+#custom-arch,
+#custom-control-center {
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 16px;
+    color: @primary;
+    background: rgba(20, 24, 30, 0.45);
+    border: 2px solid alpha(@primary, 0.22);
+    border-radius: 8px;
+    /* Nerd glyph ink sits right of its advance box; optically centre it. */
+    padding: 2px 11px 2px 7px;
+    margin: 3px 3px;
+}
+
+#custom-arch:hover,
+#custom-control-center:hover {
+    background: rgba(20, 24, 30, 0.20);
+}
+
+/* Colourful dropdown button (Arch logo above is intentionally untouched). */
+#custom-control-center {
+    padding: 2px 13px 2px 7px;
+    margin-right: 0;
+    color: @cc;
+    background: alpha(@cc, 0.14);
+    border-color: alpha(@cc, 0.55);
+}

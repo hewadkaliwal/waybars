@@ -1,0 +1,16 @@
+@define-color background #101418;
+@define-color background_dim #0b0f12;
+@define-color surface #1c2024;
+@define-color surface_high #272a2e;
+@define-color surface_highest #313539;
+@define-color foreground #e0e2e8;
+@define-color foreground_dim #c2c7ce;
+@define-color primary #99ccfa;
+@define-color primary_hover #074b72;
+@define-color primary_text #003351;
+@define-color on_primary #003351;
+@define-color secondary #b8c8da;
+@define-color tertiary #d1bfe7;
+@define-color border #8c9198;
+@define-color outline #8c9198;
+@define-color error #ffb4ab;

@@ -1,0 +1,174 @@
+// macOS / GNOME frosted glass bar (macOS theme bundle).
+// A floating translucent strip with a hairline light border and soft shadow.
+// Colours are pinned by ~/.local/bin/macos-palette.
+{
+  "layer": "top",
+  "position": "top",
+  "height": 38,
+  "margin-top": 6,
+  "margin-left": 10,
+  "margin-right": 10,
+  "spacing": 0,
+  "exclusive": true,
+  "reload_style_on_change": true,
+
+  "modules-left": [
+    "hyprland/workspaces"
+  ],
+  "modules-center": [
+    "group/center-clock"
+  ],
+  "modules-right": [
+    "custom/spotify",
+    "custom/control-center",
+    "group/power"
+  ],
+
+  // --- Workspaces: dots, with the focused app icon in the active pill -----
+  // Inactive workspace = a dot. The active workspace expands into a glass pill
+  // showing the icon of the focused window (falling back to a dot when empty).
+  // The hidden-span markers keep every non-focused window's glyph invisible.
+  // Native module: no per-workspace subprocesses.
+  "hyprland/workspaces": {
+    "format": "{icon}{windows}●</span>",
+    "format-icons": {
+      "default": "●<span alpha='1' size='1024'>",
+      "active": "<span>",
+      "empty": "●<span alpha='1' size='1024'>",
+      "visible": "●<span alpha='1' size='1024'>",
+      "urgent": "●<span alpha='1' size='1024'>"
+    },
+    "tooltips": {
+      "default": "Workspace {id}",
+      "active": "Workspace {id}"
+    },
+    "persistent-workspaces": {
+      "*": 5
+    },
+    "max-windows": 1,
+    "workspace-taskbar": {
+      "enable": false,
+      "update-active-window": true,
+      "active-window-position": "first"
+    },
+    "format-window-separator": " ",
+    "show-special": false,
+    "all-outputs": false,
+    "active-only": false,
+    "on-scroll-up": "hyprctl dispatch workspace e+1",
+    "on-scroll-down": "hyprctl dispatch workspace e-1",
+    "window-rewrite-default": "</span><span alpha='1' size='1024'>",
+    "window-rewrite": {
+      "class<(firefox|firefox-esr|librewolf|floorp|zen|zen-browser|zen-alpha)>": "</span><span alpha='1' size='1024'>",
+      "class<(google-chrome|google-chrome-stable|chromium|brave-browser|brave|vivaldi.*|microsoft-edge.*|opera)>": "</span><span alpha='1' size='1024'>",
+      "class<(kitty|alacritty|foot|footclient|wezterm|org.wezfurlong.wezterm|com.mitchellh.ghostty|ghostty|konsole|org.kde.konsole|gnome-terminal.*|xterm|st|st-256color|tilix|terminator)>": "</span><span alpha='1' size='1024'>",
+      "class<(code|code-oss|vscodium|codium|cursor|zed|dev.zed.Zed|jetbrains-.*|sublime_text)>": "</span><span alpha='1' size='1024'>",
+      "class<(org.gnome.Nautilus|thunar|org.kde.dolphin|dolphin|nemo|pcmanfm|pcmanfm-qt|yazi)>": "</span><span alpha='1' size='1024'>",
+      "class<spotify>": "</span><span alpha='1' size='1024'>",
+      "class<(discord|vesktop|legcord|armcord|webcord)>": "</span><span alpha='1' size='1024'>",
+      "class<(org.telegram.desktop|telegram-desktop|telegramdesktop)>": "</span><span alpha='1' size='1024'>",
+      "class<(whatsapp.*|zapzap)>": "</span><span alpha='1' size='1024'>",
+      "class<slack>": "</span><span alpha='1' size='1024'>",
+      "class<(steam|steam_app_.*|lutris|heroic)>": "</span><span alpha='1' size='1024'>",
+      "class<(mpv|vlc|io.mpv.Mpv|celluloid|org.gnome.Totem)>": "</span><span alpha='1' size='1024'>",
+      "class<(obs|com.obsproject.Studio|zoom|teams.*|org.jitsi.*)>": "</span><span alpha='1' size='1024'>",
+      "class<(obsidian|logseq|notion.*|org.gnome.TextEditor|gedit|kate)>": "</span><span alpha='1' size='1024'>",
+      "class<(org.pwmt.zathura|zathura|evince|org.gnome.Evince|okular|org.kde.okular|calibre.*)>": "</span><span alpha='1' size='1024'>",
+      "class<(imv|feh|org.gnome.Loupe|loupe|eog|gwenview|swayimg)>": "</span><span alpha='1' size='1024'>",
+      "class<(gimp.*|krita|org.inkscape.Inkscape|inkscape|blender)>": "</span><span alpha='1' size='1024'>",
+      "class<(thunderbird|org.mozilla.Thunderbird|evolution|geary)>": "</span><span alpha='1' size='1024'>",
+      "class<(libreoffice.*|onlyoffice.*|org.onlyoffice.*)>": "</span><span alpha='1' size='1024'>",
+      "class<(pavucontrol|org.pulseaudio.pavucontrol|blueman-manager|.blueman-manager-wrapped|nm-connection-editor|nwg-look)>": "</span><span alpha='1' size='1024'>"
+    }
+  },
+
+  // --- Center land: weekday/date | time | month/year ----------------------
+  "group/center-clock": {
+    "orientation": "horizontal",
+    "modules": [
+      "custom/center-date",
+      "custom/center-time",
+      "custom/center-month"
+    ]
+  },
+  "custom/center-date": {
+    "exec": "date '+%a, %d'",
+    "interval": 30,
+    "format": "{}",
+    "tooltip": false,
+    "on-click": "$HOME/.local/bin/macos-calendar-toggle",
+    "on-click-right": "bash ~/.config/waybar/scripts/toggle-time-format.sh"
+  },
+  "custom/center-time": {
+    "exec": "bash ~/.config/waybar/scripts/center-time.sh",
+    "interval": 1,
+    "signal": 9,
+    "format": "{}",
+    "tooltip": false,
+    "on-click": "$HOME/.local/bin/macos-calendar-toggle",
+    "on-click-right": "bash ~/.config/waybar/scripts/toggle-time-format.sh"
+  },
+  "custom/center-month": {
+    "exec": "date '+%b, %y'",
+    "interval": 30,
+    "format": "{}",
+    "tooltip": false,
+    "on-click": "$HOME/.local/bin/macos-calendar-toggle",
+    "on-click-right": "bash ~/.config/waybar/scripts/toggle-time-format.sh"
+  },
+
+  // --- Spotify controller -------------------------------------------------
+  // [ now playing ]
+  // click the title = play/pause, scroll over it = Spotify volume.
+  // The whole thing hides itself when Spotify is not running.
+  "mpris": {
+    "player": "spotify",
+    "format": "  <small>{dynamic}</small>",
+    "format-paused": "  <small>{dynamic}</small>",
+    "format-stopped": "",
+    "dynamic-order": ["title"],
+    "dynamic-separator": "  -  ",
+    "dynamic-len": 22,
+    "title-len": 22,
+    "ellipsis": "...",
+    "tooltip-format": "{title}\n{artist}\n{album}",
+    "on-click": "playerctl -p spotify play-pause",
+    "on-scroll-up": "playerctl -p spotify volume 0.05+",
+    "on-scroll-down": "playerctl -p spotify volume 0.05-"
+  },
+
+  // --- Control Center -----------------------------------------------------
+  // Wi-Fi / Bluetooth / sound / system toggles live in the macOS-style
+  // Quickshell dropdown instead of eating space in the bar.
+  // --- Spotify dropdown ---------------------------------------------------
+  // The icon appears next to the Control Center only while Spotify is
+  // running, then opens the now-playing panel.
+  "custom/spotify": {
+    "exec": "$HOME/.local/bin/macos-spotify-bar",
+    "format": "{}",
+    "tooltip": false,
+    "interval": 2,
+    "hide-empty-text": true,
+    "on-click": "$HOME/.local/bin/macos-spotify-toggle"
+  },
+
+  "custom/control-center": {
+    "format": "{}",
+    "exec": "printf ''",
+    "tooltip": false,
+    "interval": "once",
+    "on-click": "$HOME/.local/bin/macos-control-center-toggle"
+  },
+
+  // --- Arch logo = the Super+L power menu --------------------------------
+  // Click the logo to toggle the same wlogout menu as Super+L.
+  "group/power": {
+    "orientation": "inherit",
+    "modules": ["custom/power"]
+  },
+  "custom/power": {
+    "format": "",
+    "tooltip-format": "Power menu (Super+L)",
+    "on-click": "$HOME/.config/wlogout/launch.sh"
+  }
+}

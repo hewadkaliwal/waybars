@@ -1,0 +1,17 @@
+/* monowaybar — palette metadata for the Waybar picker.
+ *
+ * `waybar-theme --list-json` reads these seven names to tint the theme card in
+ * the orb's Waybar picker, so keep one space after each name: the script
+ * matches the file with a sed pattern that does not allow padding.
+ *
+ * The bar itself does NOT import this file. style.css imports theme.css, so
+ * matugen rewriting the live ~/.config/waybar/colors.css cannot change this
+ * theme's colours. Keep the values in sync with theme.css.
+ */
+@define-color background #0f0f14;
+@define-color foreground #cdd6f4;
+@define-color foreground_dim #8c95ab;
+@define-color primary #89b4fa;
+@define-color on_primary #0e0f13;
+@define-color secondary #a9c8ff;
+@define-color outline #26272f;

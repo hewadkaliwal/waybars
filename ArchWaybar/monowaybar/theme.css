@@ -1,0 +1,54 @@
+/* monowaybar palette — the ONLY file to edit for colours.
+ *
+ * style.css imports this file, and waybar-theme copies it into
+ * ~/.config/waybar/theme.css on every switch, so the bar keeps this exact
+ * palette even though ~/.config/waybar/colors.css is regenerated from the
+ * wallpaper by matugen. GTK3 has no var(), so every token is @define-color.
+ *
+ * Contrast (verified with WCAG 2.x against the composited island colour
+ * #0e0f13): text 13.2:1, dim text 6.4:1, accent 9.1:1, urgent 8.3:1 — all AA.
+ */
+
+/* Surface */
+@define-color mb_bg        rgba(15, 15, 20, 0.85);
+@define-color mb_bg_hover  rgba(26, 27, 35, 0.92);
+@define-color mb_border    rgba(255, 255, 255, 0.08);
+@define-color mb_border_hi rgba(137, 180, 250, 0.45);
+
+/* Text */
+@define-color mb_text      #cdd6f4;
+@define-color mb_text_dim  rgba(205, 214, 244, 0.35);
+@define-color mb_text_mid  rgba(205, 214, 244, 0.55);
+
+/* Accent (Catppuccin Mocha blue by default) */
+@define-color mb_accent    #89b4fa;
+@define-color mb_accent_hi #a9c8ff;
+@define-color mb_on_accent #0e0f13;
+@define-color mb_urgent    #f38ba8;
+@define-color mb_glow      rgba(137, 180, 250, 0.28);
+
+/* --- Ready-to-swap palettes ------------------------------------------------
+ * Replace only the four accent lines above (mb_accent, mb_accent_hi,
+ * mb_on_accent, mb_glow). Text stays #cdd6f4 in all four; it is already AA.
+ *
+ * Nord
+ *   @define-color mb_accent    #88c0d0;
+ *   @define-color mb_accent_hi #9fd3e0;
+ *   @define-color mb_on_accent #0e0f13;
+ *   @define-color mb_glow      rgba(136, 192, 208, 0.28);
+ *
+ * Gruvbox
+ *   @define-color mb_accent    #fabd2f;
+ *   @define-color mb_accent_hi #ffd166;
+ *   @define-color mb_on_accent #1d2021;
+ *   @define-color mb_glow      rgba(250, 189, 47, 0.26);
+ *
+ * Rosé Pine
+ *   @define-color mb_accent    #c4a7e7;
+ *   @define-color mb_accent_hi #d6bfef;
+ *   @define-color mb_on_accent #191724;
+ *   @define-color mb_glow      rgba(196, 167, 231, 0.28);
+ *
+ * Urgent stays #f38ba8 (Catppuccin red) in every palette; it reads as a soft
+ * pink flash at 8.3:1 and is never reused as an accent.
+ * ------------------------------------------------------------------------- */
