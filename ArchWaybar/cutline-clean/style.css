@@ -1,0 +1,197 @@
+/* ==========================================================================
+   CUTLINE CLEAN  -  transparent variant of CUTLINE for Hyprland
+   Same modules, type and accent-text support, with no bar edge, no tab
+   background, no workspace tiles and no underline. Text and app icons only.
+
+   - empty workspace slots stay hidden (ws-daemon.py writes empty output)
+   - occupied/unfocused workspaces show just their number
+   - the focused workspace shows the focused app's icon, or its number if empty
+   - no background behind the bar; theme toggle still rewrites the colour lines
+   ========================================================================== */
+
+/* THEME-START */
+@define-color bg  alpha(#000000,0);
+@define-color fg  #afafaf         ;
+@define-color ink #000000         ;
+/* THEME-END */
+
+@define-color dim   alpha(@fg, 0.55);
+@define-color faint alpha(@fg, 0.28);
+@define-color clear alpha(@bg, 0);
+
+
+/* ---------- reset: no radius, no shadow, no transitions (nothing to glitch) ---------- */
+* {
+  font-family: "JetBrainsMono Nerd Font", "JetBrainsMono NF", "Symbols Nerd Font Mono", "JetBrains Mono", monospace;
+  font-size: 13px;
+  font-weight: 700;
+  min-height: 0;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  text-shadow: none;
+  transition: none;
+}
+
+
+/* ---------- the bar: transparent, no edge or slab ---------- */
+window#waybar {
+  background-color: transparent;
+  color: @fg;
+}
+.modules-left,
+.modules-right {
+  background: transparent;
+}
+
+tooltip {
+  background-color: @ink;   /* stays opaque when the bar is transparent */
+  border: 1px solid @fg;
+}
+tooltip label {
+  color: @fg;
+  padding: 2px 6px;
+}
+
+
+/* ---------- left and right: they live in the 28px above the white edge ---------- */
+#clock,
+#cpu,
+#memory,
+#battery,
+#network,
+#pulseaudio,
+#custom-theme,
+#custom-arch,
+#custom-sep {
+  color: @fg;
+  background-color: transparent;
+  margin: 4px 0 8px 0;
+  padding: 0 12px;
+}
+
+#clock.time {
+  font-size: 15px;
+  padding-left: 8px;
+  padding-right: 6px;
+}
+#clock.date {
+  color: @dim;
+  padding-left: 6px;
+}
+
+#cpu,
+#memory,
+#battery,
+#network,
+#pulseaudio {
+  padding: 0 8px;
+}
+
+#custom-theme {
+  font-size: 15px;
+  padding: 0 12px;
+}
+#custom-arch {
+  font-size: 19px;
+  padding: 0 18px 0 12px;
+}
+#custom-theme:hover,
+#custom-arch:hover {
+  background-color: @fg;
+  color: @ink;
+}
+
+#custom-sep {
+  color: @faint;
+  font-size: 15px;
+  padding: 0;
+}
+#custom-sep.battery-hidden {
+  font-size: 0;
+  padding: 0;
+  margin: 0;
+}
+
+
+/* ---------- center: plain workspace numbers/icons ---------- */
+
+/* Workspace slots. Empty workspaces are hidden by the daemon (empty output),
+   so only workspaces with apps, plus the focused one, take up space. */
+#custom-ws1,
+#custom-ws2,
+#custom-ws3,
+#custom-ws4,
+#custom-ws5,
+#custom-ws6,
+#custom-ws7,
+#custom-ws8,
+#custom-ws9,
+#custom-ws10 {
+  min-width: 40px;
+  margin: 4px 0 8px 0;
+  padding: 0;
+  background: transparent;
+  color: @dim;
+}
+
+/* workspaces that have apps but are not focused: just the number */
+#custom-ws1.occupied,
+#custom-ws2.occupied,
+#custom-ws3.occupied,
+#custom-ws4.occupied,
+#custom-ws5.occupied,
+#custom-ws6.occupied,
+#custom-ws7.occupied,
+#custom-ws8.occupied,
+#custom-ws9.occupied,
+#custom-ws10.occupied {
+  color: @dim;
+}
+#custom-ws1:hover,
+#custom-ws2:hover,
+#custom-ws3:hover,
+#custom-ws4:hover,
+#custom-ws5:hover,
+#custom-ws6:hover,
+#custom-ws7:hover,
+#custom-ws8:hover,
+#custom-ws9:hover,
+#custom-ws10:hover {
+  color: @fg;
+}
+
+/* focused workspace: app icon (or number when empty), no tile/background */
+#custom-ws1.active,
+#custom-ws2.active,
+#custom-ws3.active,
+#custom-ws4.active,
+#custom-ws5.active,
+#custom-ws6.active,
+#custom-ws7.active,
+#custom-ws8.active,
+#custom-ws9.active,
+#custom-ws10.active {
+  color: @fg;
+  font-size: 22px;
+  /* keep the 40px slot and the icon-centring padding expected by ws-daemon.py */
+  min-width: 34px;
+  padding-right: 6px;
+  margin-bottom: 6px;
+}
+
+/* focused but empty workspace: the slot shows its number instead of an icon,
+   so drop the icon-centring shift and let the digit sit dead centre */
+#custom-ws1.active.empty,
+#custom-ws2.active.empty,
+#custom-ws3.active.empty,
+#custom-ws4.active.empty,
+#custom-ws5.active.empty,
+#custom-ws6.active.empty,
+#custom-ws7.active.empty,
+#custom-ws8.active.empty,
+#custom-ws9.active.empty,
+#custom-ws10.active.empty {
+  min-width: 40px;
+  padding-right: 0;
+}

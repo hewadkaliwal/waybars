@@ -1,0 +1,282 @@
+{
+  "name": "cutline",
+  "layer": "top",
+  "position": "top",
+  "height": 40,
+  "expand-left": true,
+  "expand-right": true,
+  "margin": 0,
+  "spacing": 0,
+  "exclusive": true,
+  "passthrough": false,
+  "reload_style_on_change": true,
+  "modules-left": [
+    "clock#time",
+    "custom/sep#l",
+    "clock#date"
+  ],
+  "modules-center": [
+    "custom/capl",
+    "custom/ws1",
+    "custom/ws2",
+    "custom/ws3",
+    "custom/ws4",
+    "custom/ws5",
+    "custom/ws6",
+    "custom/ws7",
+    "custom/ws8",
+    "custom/ws9",
+    "custom/ws10",
+    "custom/capr"
+  ],
+  "modules-right": [
+    "cpu",
+    "custom/sep#r1",
+    "memory",
+    "custom/sep#r2",
+    "battery",
+    "custom/sep#r3",
+    "network",
+    "custom/sep#r4",
+    "pulseaudio",
+    "custom/sep#r5",
+    "custom/theme",
+    "custom/sep#r6",
+    "custom/arch"
+  ],
+  "clock#time": {
+    "format": "{:%I:%M %p}",
+    "tooltip": false
+  },
+  "clock#date": {
+    "format": "{:%a, %d %b}",
+    "tooltip-format": "<tt>{calendar}</tt>",
+    "calendar": {
+      "mode": "month",
+      "format": {
+        "months": "<b>{}</b>",
+        "weekdays": "<b>{}</b>",
+        "today": "<b><u>{}</u></b>"
+      }
+    }
+  },
+  "custom/ws1": {
+    "exec": "cat \"$XDG_RUNTIME_DIR/waybar-ws/$WAYBAR_OUTPUT_NAME/1.json\" 2>/dev/null",
+    "return-type": "json",
+    "format": "{}",
+    "interval": "once",
+    "signal": 8,
+    "on-click": "sh -c 'hyprctl dispatch \"hl.dsp.focus({monitor = \\\"$WAYBAR_OUTPUT_NAME\\\"})\" >/dev/null 2>&1; hyprctl dispatch \"hl.dsp.focus({workspace = 1})\"'",
+    "on-scroll-up": "sh -c 'hyprctl dispatch \"hl.dsp.focus({monitor = \\\"$WAYBAR_OUTPUT_NAME\\\"})\" >/dev/null 2>&1; hyprctl dispatch \"hl.dsp.focus({workspace = \\\"e-1\\\"})\"'",
+    "on-scroll-down": "sh -c 'hyprctl dispatch \"hl.dsp.focus({monitor = \\\"$WAYBAR_OUTPUT_NAME\\\"})\" >/dev/null 2>&1; hyprctl dispatch \"hl.dsp.focus({workspace = \\\"e+1\\\"})\"'"
+  },
+  "custom/ws2": {
+    "exec": "cat \"$XDG_RUNTIME_DIR/waybar-ws/$WAYBAR_OUTPUT_NAME/2.json\" 2>/dev/null",
+    "return-type": "json",
+    "format": "{}",
+    "interval": "once",
+    "signal": 8,
+    "on-click": "sh -c 'hyprctl dispatch \"hl.dsp.focus({monitor = \\\"$WAYBAR_OUTPUT_NAME\\\"})\" >/dev/null 2>&1; hyprctl dispatch \"hl.dsp.focus({workspace = 2})\"'",
+    "on-scroll-up": "sh -c 'hyprctl dispatch \"hl.dsp.focus({monitor = \\\"$WAYBAR_OUTPUT_NAME\\\"})\" >/dev/null 2>&1; hyprctl dispatch \"hl.dsp.focus({workspace = \\\"e-1\\\"})\"'",
+    "on-scroll-down": "sh -c 'hyprctl dispatch \"hl.dsp.focus({monitor = \\\"$WAYBAR_OUTPUT_NAME\\\"})\" >/dev/null 2>&1; hyprctl dispatch \"hl.dsp.focus({workspace = \\\"e+1\\\"})\"'"
+  },
+  "custom/ws3": {
+    "exec": "cat \"$XDG_RUNTIME_DIR/waybar-ws/$WAYBAR_OUTPUT_NAME/3.json\" 2>/dev/null",
+    "return-type": "json",
+    "format": "{}",
+    "interval": "once",
+    "signal": 8,
+    "on-click": "sh -c 'hyprctl dispatch \"hl.dsp.focus({monitor = \\\"$WAYBAR_OUTPUT_NAME\\\"})\" >/dev/null 2>&1; hyprctl dispatch \"hl.dsp.focus({workspace = 3})\"'",
+    "on-scroll-up": "sh -c 'hyprctl dispatch \"hl.dsp.focus({monitor = \\\"$WAYBAR_OUTPUT_NAME\\\"})\" >/dev/null 2>&1; hyprctl dispatch \"hl.dsp.focus({workspace = \\\"e-1\\\"})\"'",
+    "on-scroll-down": "sh -c 'hyprctl dispatch \"hl.dsp.focus({monitor = \\\"$WAYBAR_OUTPUT_NAME\\\"})\" >/dev/null 2>&1; hyprctl dispatch \"hl.dsp.focus({workspace = \\\"e+1\\\"})\"'"
+  },
+  "custom/ws4": {
+    "exec": "cat \"$XDG_RUNTIME_DIR/waybar-ws/$WAYBAR_OUTPUT_NAME/4.json\" 2>/dev/null",
+    "return-type": "json",
+    "format": "{}",
+    "interval": "once",
+    "signal": 8,
+    "on-click": "sh -c 'hyprctl dispatch \"hl.dsp.focus({monitor = \\\"$WAYBAR_OUTPUT_NAME\\\"})\" >/dev/null 2>&1; hyprctl dispatch \"hl.dsp.focus({workspace = 4})\"'",
+    "on-scroll-up": "sh -c 'hyprctl dispatch \"hl.dsp.focus({monitor = \\\"$WAYBAR_OUTPUT_NAME\\\"})\" >/dev/null 2>&1; hyprctl dispatch \"hl.dsp.focus({workspace = \\\"e-1\\\"})\"'",
+    "on-scroll-down": "sh -c 'hyprctl dispatch \"hl.dsp.focus({monitor = \\\"$WAYBAR_OUTPUT_NAME\\\"})\" >/dev/null 2>&1; hyprctl dispatch \"hl.dsp.focus({workspace = \\\"e+1\\\"})\"'"
+  },
+  "custom/ws5": {
+    "exec": "cat \"$XDG_RUNTIME_DIR/waybar-ws/$WAYBAR_OUTPUT_NAME/5.json\" 2>/dev/null",
+    "return-type": "json",
+    "format": "{}",
+    "interval": "once",
+    "signal": 8,
+    "on-click": "sh -c 'hyprctl dispatch \"hl.dsp.focus({monitor = \\\"$WAYBAR_OUTPUT_NAME\\\"})\" >/dev/null 2>&1; hyprctl dispatch \"hl.dsp.focus({workspace = 5})\"'",
+    "on-scroll-up": "sh -c 'hyprctl dispatch \"hl.dsp.focus({monitor = \\\"$WAYBAR_OUTPUT_NAME\\\"})\" >/dev/null 2>&1; hyprctl dispatch \"hl.dsp.focus({workspace = \\\"e-1\\\"})\"'",
+    "on-scroll-down": "sh -c 'hyprctl dispatch \"hl.dsp.focus({monitor = \\\"$WAYBAR_OUTPUT_NAME\\\"})\" >/dev/null 2>&1; hyprctl dispatch \"hl.dsp.focus({workspace = \\\"e+1\\\"})\"'"
+  },
+  "custom/ws6": {
+    "exec": "cat \"$XDG_RUNTIME_DIR/waybar-ws/$WAYBAR_OUTPUT_NAME/6.json\" 2>/dev/null",
+    "return-type": "json",
+    "format": "{}",
+    "interval": "once",
+    "signal": 8,
+    "on-click": "sh -c 'hyprctl dispatch \"hl.dsp.focus({monitor = \\\"$WAYBAR_OUTPUT_NAME\\\"})\" >/dev/null 2>&1; hyprctl dispatch \"hl.dsp.focus({workspace = 6})\"'",
+    "on-scroll-up": "sh -c 'hyprctl dispatch \"hl.dsp.focus({monitor = \\\"$WAYBAR_OUTPUT_NAME\\\"})\" >/dev/null 2>&1; hyprctl dispatch \"hl.dsp.focus({workspace = \\\"e-1\\\"})\"'",
+    "on-scroll-down": "sh -c 'hyprctl dispatch \"hl.dsp.focus({monitor = \\\"$WAYBAR_OUTPUT_NAME\\\"})\" >/dev/null 2>&1; hyprctl dispatch \"hl.dsp.focus({workspace = \\\"e+1\\\"})\"'"
+  },
+  "custom/ws7": {
+    "exec": "cat \"$XDG_RUNTIME_DIR/waybar-ws/$WAYBAR_OUTPUT_NAME/7.json\" 2>/dev/null",
+    "return-type": "json",
+    "format": "{}",
+    "interval": "once",
+    "signal": 8,
+    "on-click": "sh -c 'hyprctl dispatch \"hl.dsp.focus({monitor = \\\"$WAYBAR_OUTPUT_NAME\\\"})\" >/dev/null 2>&1; hyprctl dispatch \"hl.dsp.focus({workspace = 7})\"'",
+    "on-scroll-up": "sh -c 'hyprctl dispatch \"hl.dsp.focus({monitor = \\\"$WAYBAR_OUTPUT_NAME\\\"})\" >/dev/null 2>&1; hyprctl dispatch \"hl.dsp.focus({workspace = \\\"e-1\\\"})\"'",
+    "on-scroll-down": "sh -c 'hyprctl dispatch \"hl.dsp.focus({monitor = \\\"$WAYBAR_OUTPUT_NAME\\\"})\" >/dev/null 2>&1; hyprctl dispatch \"hl.dsp.focus({workspace = \\\"e+1\\\"})\"'"
+  },
+  "custom/ws8": {
+    "exec": "cat \"$XDG_RUNTIME_DIR/waybar-ws/$WAYBAR_OUTPUT_NAME/8.json\" 2>/dev/null",
+    "return-type": "json",
+    "format": "{}",
+    "interval": "once",
+    "signal": 8,
+    "on-click": "sh -c 'hyprctl dispatch \"hl.dsp.focus({monitor = \\\"$WAYBAR_OUTPUT_NAME\\\"})\" >/dev/null 2>&1; hyprctl dispatch \"hl.dsp.focus({workspace = 8})\"'",
+    "on-scroll-up": "sh -c 'hyprctl dispatch \"hl.dsp.focus({monitor = \\\"$WAYBAR_OUTPUT_NAME\\\"})\" >/dev/null 2>&1; hyprctl dispatch \"hl.dsp.focus({workspace = \\\"e-1\\\"})\"'",
+    "on-scroll-down": "sh -c 'hyprctl dispatch \"hl.dsp.focus({monitor = \\\"$WAYBAR_OUTPUT_NAME\\\"})\" >/dev/null 2>&1; hyprctl dispatch \"hl.dsp.focus({workspace = \\\"e+1\\\"})\"'"
+  },
+  "custom/ws9": {
+    "exec": "cat \"$XDG_RUNTIME_DIR/waybar-ws/$WAYBAR_OUTPUT_NAME/9.json\" 2>/dev/null",
+    "return-type": "json",
+    "format": "{}",
+    "interval": "once",
+    "signal": 8,
+    "on-click": "sh -c 'hyprctl dispatch \"hl.dsp.focus({monitor = \\\"$WAYBAR_OUTPUT_NAME\\\"})\" >/dev/null 2>&1; hyprctl dispatch \"hl.dsp.focus({workspace = 9})\"'",
+    "on-scroll-up": "sh -c 'hyprctl dispatch \"hl.dsp.focus({monitor = \\\"$WAYBAR_OUTPUT_NAME\\\"})\" >/dev/null 2>&1; hyprctl dispatch \"hl.dsp.focus({workspace = \\\"e-1\\\"})\"'",
+    "on-scroll-down": "sh -c 'hyprctl dispatch \"hl.dsp.focus({monitor = \\\"$WAYBAR_OUTPUT_NAME\\\"})\" >/dev/null 2>&1; hyprctl dispatch \"hl.dsp.focus({workspace = \\\"e+1\\\"})\"'"
+  },
+  "custom/ws10": {
+    "exec": "cat \"$XDG_RUNTIME_DIR/waybar-ws/$WAYBAR_OUTPUT_NAME/10.json\" 2>/dev/null",
+    "return-type": "json",
+    "format": "{}",
+    "interval": "once",
+    "signal": 8,
+    "on-click": "sh -c 'hyprctl dispatch \"hl.dsp.focus({monitor = \\\"$WAYBAR_OUTPUT_NAME\\\"})\" >/dev/null 2>&1; hyprctl dispatch \"hl.dsp.focus({workspace = 10})\"'",
+    "on-scroll-up": "sh -c 'hyprctl dispatch \"hl.dsp.focus({monitor = \\\"$WAYBAR_OUTPUT_NAME\\\"})\" >/dev/null 2>&1; hyprctl dispatch \"hl.dsp.focus({workspace = \\\"e-1\\\"})\"'",
+    "on-scroll-down": "sh -c 'hyprctl dispatch \"hl.dsp.focus({monitor = \\\"$WAYBAR_OUTPUT_NAME\\\"})\" >/dev/null 2>&1; hyprctl dispatch \"hl.dsp.focus({workspace = \\\"e+1\\\"})\"'"
+  },
+  "custom/capl": {
+    "format": " ",
+    "interval": "once",
+    "tooltip": false
+  },
+  "custom/capr": {
+    "format": " ",
+    "interval": "once",
+    "tooltip": false
+  },
+  "cpu": {
+    "format": "<span alpha='55%'>CPU</span> {usage:>2}%",
+    "interval": 2,
+    "states": {
+      "warning": 70,
+      "critical": 90
+    },
+    "tooltip": false
+  },
+  "memory": {
+    "format": "<span alpha='55%'>RAM</span> {used:>4.1f}G",
+    "interval": 4,
+    "tooltip-format": "{used:0.1f} GiB / {total:0.1f} GiB"
+  },
+  "custom/theme": {
+    "format": "",
+    "interval": "once",
+    "tooltip": false,
+    "on-click": "~/.config/waybar/scripts/theme-toggle.sh",
+    "on-click-right": "sh -c 'setsid ~/.config/waybar/scripts/bar-color.py >/tmp/bar-color.log 2>&1 </dev/null &'"
+  },
+  "custom/arch": {
+    "format": "",
+    "interval": "once",
+    "tooltip": false,
+    "on-click": "~/.config/wlogout/launch.sh"
+  },
+  "custom/sep#l": {
+    "format": "/",
+    "interval": "once",
+    "tooltip": false
+  },
+  "custom/sep#r1": {
+    "format": "/",
+    "interval": "once",
+    "tooltip": false
+  },
+  "custom/sep#r2": {
+    "format": "/",
+    "interval": "once",
+    "tooltip": false
+  },
+  "custom/sep#r3": {
+    "exec": "~/.config/waybar/scripts/battery-sep.py slash",
+    "return-type": "json",
+    "format": "{}",
+    "interval": 5,
+    "tooltip": false
+  },
+  "battery": {
+    "interval": 30,
+    "states": {
+      "warning": 30,
+      "critical": 15
+    },
+    "format": "<span alpha='55%'>BAT</span> {capacity}%",
+    "format-charging": "<span alpha='55%'>BAT</span> {capacity}%",
+    "format-plugged": "<span alpha='55%'>BAT</span> {capacity}%",
+    "tooltip-format": "{timeTo}\n{power}W"
+  },
+  "network": {
+    "interval": 2,
+    "justify": "center",
+    "format-icons": [
+      "󰤟",
+      "󰤢",
+      "󰤥",
+      "󰤨"
+    ],
+    "format-wifi": "<span font_desc='JetBrainsMono Nerd Font 15px'>{icon}      </span>",
+    "format-ethernet": "<span font_desc='JetBrainsMono Nerd Font 15px'>󰈀    </span>",
+    "format-disconnected": "<span font_desc='JetBrainsMono Nerd Font 15px'>󰖪     </span>",
+    "format-disabled": "<span font_desc='JetBrainsMono Nerd Font 15px'>󰖪     </span>",
+    "tooltip-format-wifi": "<b>{essid}</b>\nSignal: {signalStrength}% ({signaldBm} dBm)\nInterface: {ifname} • IP: {ipaddr}\nGateway: {gwaddr} • BSSID: {bssid}\n{frequency:.0f}G • ▲ {bandwidthUpBits} ▼ {bandwidthDownBits}",
+    "tooltip-format-ethernet": "<b>{ifname}</b> (Ethernet)\nIP: {ipaddr} • Gateway: {gwaddr}\nSpeed: {linkSpeed}\n▲ {bandwidthUpBits} ▼ {bandwidthDownBits}",
+    "tooltip-format-disconnected": "Disconnected",
+    "tooltip-format-disabled": "Wi-Fi disabled",
+    "on-click": "nm-connection-editor"
+  },
+  "pulseaudio": {
+    "format": "{icon} {volume}%",
+    "format-muted": " MUTE",
+    "format-icons": {
+      "default": [
+        "",
+        "",
+        ""
+      ]
+    },
+    "justify": "center",
+    "scroll-step": 1,
+    "on-click": "pavucontrol",
+    "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+  },
+  "custom/sep#r4": {
+    "format": "/",
+    "interval": "once",
+    "tooltip": false
+  },
+  "custom/sep#r5": {
+    "format": "/",
+    "interval": "once",
+    "tooltip": false
+  },
+  "custom/sep#r6": {
+    "format": "/",
+    "interval": "once",
+    "tooltip": false
+  }
+}

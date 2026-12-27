@@ -1,0 +1,262 @@
+/* ==========================================================================
+   CUTLINE  -  Waybar for Hyprland
+   Black bar, white type, every corner is cut at 45 degrees. Nothing is round.
+
+   Shape of the bar (not to scale):
+
+   ________________________________            ________________________________
+   |  time | date                  \__________/  cpu | ram | theme | arch      |
+   |===============================  1  2  3  ===============================|
+                                    \__________/
+
+   - the bar is 30px tall and runs edge to edge, flush with the top
+   - the workspace tab hangs 10px below it, with cut bottom corners
+   - the focused workspace is a white octagon showing the focused app's icon
+   - the theme button swaps black/white without restarting Waybar: it rewrites
+     the two colour lines below in place and Waybar reloads the stylesheet
+   ========================================================================== */
+
+/* THEME-START */
+@define-color bg  alpha(#000000,0);
+@define-color fg  #afafaf         ;
+@define-color ink #000000         ;
+/* THEME-END */
+
+@define-color dim   alpha(@fg, 0.55);
+@define-color faint alpha(@fg, 0.28);
+@define-color clear alpha(@bg, 0);
+
+
+/* ---------- reset: no radius, no shadow, no transitions (nothing to glitch) ---------- */
+* {
+  font-family: "JetBrainsMono Nerd Font", "JetBrainsMono NF", "Symbols Nerd Font Mono", "JetBrains Mono", monospace;
+  font-size: 13px;
+  font-weight: 700;
+  min-height: 0;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  text-shadow: none;
+  transition: none;
+}
+
+
+/* ---------- the bar: 30px black slab with a 1px white edge along the bottom ---------- */
+window#waybar {
+  background-color: transparent;
+  color: @fg;
+}
+/* The slab and its edge are painted by the left and right halves, which stretch
+   right up to the workspace tab (expand-left / expand-right in config.json). The
+   tab paints its own edge, so the line never runs under its cut corners - and
+   nothing has to be rewritten when the tab changes width. */
+.modules-left,
+.modules-right {
+  background-image: linear-gradient(@fg, @fg), linear-gradient(@bg, @bg);
+  background-size: 100% 1px, 100% 30px;
+  background-position: left 29px, left top;
+  background-repeat: no-repeat;
+}
+
+tooltip {
+  background-color: @ink;   /* stays opaque when the bar is transparent */
+  border: 1px solid @fg;
+}
+tooltip label {
+  color: @fg;
+  padding: 2px 6px;
+}
+
+
+/* ---------- left and right: they live in the 28px above the white edge ---------- */
+#clock,
+#cpu,
+#memory,
+#battery,
+#network,
+#pulseaudio,
+#custom-theme,
+#custom-arch,
+#custom-sep {
+  color: @fg;
+  background-color: transparent;
+  margin: 0 0 12px 0;
+  padding: 0 12px;
+}
+
+#clock.time {
+  font-size: 15px;
+  padding-left: 18px;
+  padding-right: 6px;
+}
+#clock.date {
+  color: @dim;
+  padding-left: 6px;
+}
+
+#cpu,
+#memory,
+#battery,
+#network,
+#pulseaudio {
+  padding: 0 8px;
+}
+
+#custom-theme {
+  font-size: 15px;
+  padding: 0 12px;
+}
+#custom-arch {
+  font-size: 19px;
+  padding: 0 18px 0 12px;
+}
+#custom-theme:hover,
+#custom-arch:hover {
+  background-color: @fg;
+  color: @ink;
+}
+
+#custom-sep {
+  color: @faint;
+  font-size: 15px;
+  padding: 0;
+}
+#custom-sep.battery-hidden {
+  font-size: 0;
+  padding: 0;
+  margin: 0;
+}
+
+
+/* ---------- center: workspace tab ---------- */
+
+/* Left and right caps: a 10x10 tile at the bottom draws the 45 degree cut + white edge,
+   the 30px layer above it continues the black slab. */
+#custom-capl,
+#custom-capr {
+  min-width: 10px;
+  padding: 0;
+  margin: 0;
+  font-size: 1px;
+  color: @ink;
+  background-color: transparent;
+  background-size: 1px 1px, 100% 30px, 10px 10px;
+  background-repeat: no-repeat;
+}
+#custom-capl {
+  background-image:
+    linear-gradient(@fg, @fg),
+    linear-gradient(@bg, @bg),
+    linear-gradient(45deg, @clear 0, @clear 6.57px, @fg 6.57px, @fg 7.57px, @bg 7.57px);
+  background-position: 0px 29px, left top, left bottom;
+}
+#custom-capr {
+  background-image:
+    linear-gradient(@fg, @fg),
+    linear-gradient(@bg, @bg),
+    linear-gradient(315deg, @clear 0, @clear 6.57px, @fg 6.57px, @fg 7.57px, @bg 7.57px);
+  background-position: 9px 29px, left top, left bottom;
+}
+
+/* Workspace slots (ten). Empty workspaces are hidden by the daemon (empty output),
+   so only workspaces with apps, plus the focused one, take up space. */
+#custom-ws1,
+#custom-ws2,
+#custom-ws3,
+#custom-ws4,
+#custom-ws5,
+#custom-ws6,
+#custom-ws7,
+#custom-ws8,
+#custom-ws9,
+#custom-ws10 {
+  min-width: 40px;
+  margin: 0;
+  padding: 0;
+  background-color: @bg;
+  color: @dim;
+  border-bottom: 1px solid @fg;
+}
+
+/* workspaces that have apps but are not focused: just the number */
+#custom-ws1.occupied,
+#custom-ws2.occupied,
+#custom-ws3.occupied,
+#custom-ws4.occupied,
+#custom-ws5.occupied,
+#custom-ws6.occupied,
+#custom-ws7.occupied,
+#custom-ws8.occupied,
+#custom-ws9.occupied,
+#custom-ws10.occupied {
+  color: @dim;
+}
+#custom-ws1:hover,
+#custom-ws2:hover,
+#custom-ws3:hover,
+#custom-ws4:hover,
+#custom-ws5:hover,
+#custom-ws6:hover,
+#custom-ws7:hover,
+#custom-ws8:hover,
+#custom-ws9:hover,
+#custom-ws10:hover {
+  color: @fg;
+}
+
+/* focused workspace: white octagon, black icon */
+#custom-ws1.active,
+#custom-ws2.active,
+#custom-ws3.active,
+#custom-ws4.active,
+#custom-ws5.active,
+#custom-ws6.active,
+#custom-ws7.active,
+#custom-ws8.active,
+#custom-ws9.active,
+#custom-ws10.active {
+  color: @ink;
+  font-size: 19px;
+  /* icon glyphs' ink is not centred in their advance box, so ws-daemon.py
+     measures each glyph and pads it with hair spaces; that padding assumes the
+     label sits 3px left of the tile centre, hence padding-right: 6px.
+     34 + 6 = the 40px tile, leaving the 32px octagon its 4px inset */
+  min-width: 34px;
+  padding-right: 6px;
+  background-image: linear-gradient(@fg, @fg), linear-gradient(@fg, @fg), linear-gradient(135deg, @clear 0, @clear 4.2px, @fg 4.2px), linear-gradient(225deg, @clear 0, @clear 4.2px, @fg 4.2px), linear-gradient(45deg, @clear 0, @clear 4.2px, @fg 4.2px), linear-gradient(315deg, @clear 0, @clear 4.2px, @fg 4.2px);
+  background-size: 32px 18px, 20px 30px, 6px 6px, 6px 6px, 6px 6px, 6px 6px;
+  background-position: 4px 10px, 10px 4px, 4px 4px, 30px 4px, 4px 28px, 30px 28px;
+  background-repeat: no-repeat;
+}
+
+/* focused but empty workspace: the slot shows its number instead of an icon,
+   so drop the icon-centring shift and let the digit sit dead centre */
+#custom-ws1.active.empty,
+#custom-ws2.active.empty,
+#custom-ws3.active.empty,
+#custom-ws4.active.empty,
+#custom-ws5.active.empty,
+#custom-ws6.active.empty,
+#custom-ws7.active.empty,
+#custom-ws8.active.empty,
+#custom-ws9.active.empty,
+#custom-ws10.active.empty {
+  min-width: 40px;
+  padding-right: 0;
+}
+
+/* focused workspace with more than one app: small dash under the icon */
+#custom-ws1.active.multi,
+#custom-ws2.active.multi,
+#custom-ws3.active.multi,
+#custom-ws4.active.multi,
+#custom-ws5.active.multi,
+#custom-ws6.active.multi,
+#custom-ws7.active.multi,
+#custom-ws8.active.multi,
+#custom-ws9.active.multi,
+#custom-ws10.active.multi {
+  background-image: linear-gradient(@ink, @ink), linear-gradient(@fg, @fg), linear-gradient(@fg, @fg), linear-gradient(135deg, @clear 0, @clear 4.2px, @fg 4.2px), linear-gradient(225deg, @clear 0, @clear 4.2px, @fg 4.2px), linear-gradient(45deg, @clear 0, @clear 4.2px, @fg 4.2px), linear-gradient(315deg, @clear 0, @clear 4.2px, @fg 4.2px);
+  background-size: 8px 2px, 32px 18px, 20px 30px, 6px 6px, 6px 6px, 6px 6px, 6px 6px;
+  background-position: 16px 29px, 4px 10px, 10px 4px, 4px 4px, 30px 4px, 4px 28px, 30px 28px;
+}

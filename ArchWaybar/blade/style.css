@@ -1,0 +1,207 @@
+/* ==========================================================================
+   BLADE  -  Waybar for Hyprland
+   Transparent bar, accent type, everything leans. Straight cuts, no curves.
+
+   |  time // Wed 16 Dec        //  I  II  /_icon_/  IV  //        cpu // ram // arch |
+
+   - transparent 34px bar, flush with the left, right and top edges
+   - "//" blades divide the sections
+   - the focused workspace is an accent parallelogram showing the app icon
+   - workspaces with apps are accent numerals, empty ones are dim
+   ========================================================================== */
+
+/* THEME-START */
+@define-color bg  alpha(#000000,0);
+@define-color fg  #afafaf         ;
+@define-color ink #000000         ;
+/* THEME-END */
+
+@define-color dim   alpha(@fg, 0.55);
+@define-color ghost alpha(@fg, 0.30);
+@define-color faint alpha(@fg, 0.28);
+@define-color clear alpha(@bg, 0);
+
+
+/* no radius, no shadows, no transitions except the workspace switch */
+* {
+  font-family: "JetBrainsMono Nerd Font", "JetBrainsMono NF", "Symbols Nerd Font Mono", "JetBrains Mono", monospace;
+  font-size: 13px;
+  font-weight: 700;
+  min-height: 0;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  text-shadow: none;
+  transition: none;
+}
+
+window#waybar {
+  color: @fg;
+  background-color: transparent;
+}
+
+tooltip {
+  background-color: @ink;
+  border: 1px solid @fg;
+}
+tooltip label {
+  color: @fg;
+  padding: 2px 6px;
+}
+
+#clock,
+#cpu,
+#memory,
+#battery,
+#network,
+#pulseaudio,
+#custom-arch {
+  color: @fg;
+  background-color: transparent;
+  margin: 0;
+  padding: 0 12px;
+}
+
+/* left */
+#clock.time {
+  font-size: 15px;
+  padding: 0 10px 0 8px;
+}
+#clock.date {
+  color: @dim;
+  padding: 0 10px;
+}
+
+/* right */
+#custom-arch {
+  font-size: 19px;
+  padding: 0 18px 0 10px;
+}
+#custom-arch:hover {
+  color: @dim;
+}
+#cpu {
+  padding: 0 10px;
+}
+#memory {
+  padding: 0 10px;
+}
+#battery {
+  padding: 0 10px;
+}
+#network {
+  padding: 0 10px;
+}
+#pulseaudio {
+  padding: 0 10px;
+}
+
+/* "//" blade divider: 22x34 tile, two 2px lines leaning 13px */
+#custom-div.battery-hidden {
+  min-width: 0;
+  background-image: none;
+}
+
+#custom-div {
+  min-width: 22px;
+  padding: 0;
+  margin: 0;
+  font-size: 1px;
+  color: @ink;
+  background-color: transparent;
+  background-image: linear-gradient(110.92deg, @clear 0, @clear 13.08px, @fg 13.08px, @fg 14.94px, @clear 14.94px, @clear 17.75px, @fg 17.75px, @fg 19.62px, @clear 19.62px);
+  background-size: 22px 34px;
+  background-position: left top;
+  background-repeat: no-repeat;
+}
+
+/* workspaces: ten slots with numerals/icons */
+#custom-ws1,
+#custom-ws2,
+#custom-ws3,
+#custom-ws4,
+#custom-ws5,
+#custom-ws6,
+#custom-ws7,
+#custom-ws8,
+#custom-ws9,
+#custom-ws10 {
+  min-width: 38px;
+  margin: 0;
+  padding: 0;
+  background-color: transparent;
+  color: @ghost;
+  transition: min-width 220ms ease-out, font-size 220ms ease-out, color 180ms ease-out;
+}
+#custom-ws1.occupied,
+#custom-ws2.occupied,
+#custom-ws3.occupied,
+#custom-ws4.occupied,
+#custom-ws5.occupied,
+#custom-ws6.occupied,
+#custom-ws7.occupied,
+#custom-ws8.occupied,
+#custom-ws9.occupied,
+#custom-ws10.occupied {
+  color: @fg;
+}
+#custom-ws1.empty,
+#custom-ws2.empty,
+#custom-ws3.empty,
+#custom-ws4.empty,
+#custom-ws5.empty,
+#custom-ws6.empty,
+#custom-ws7.empty,
+#custom-ws8.empty,
+#custom-ws9.empty,
+#custom-ws10.empty {
+  color: @ghost;
+}
+#custom-ws1:hover,
+#custom-ws2:hover,
+#custom-ws3:hover,
+#custom-ws4:hover,
+#custom-ws5:hover,
+#custom-ws6:hover,
+#custom-ws7:hover,
+#custom-ws8:hover,
+#custom-ws9:hover,
+#custom-ws10:hover {
+  color: @fg;
+}
+
+/* focused: slot grows to 84px, white parallelogram with the app icon in black */
+#custom-ws1.active,
+#custom-ws2.active,
+#custom-ws3.active,
+#custom-ws4.active,
+#custom-ws5.active,
+#custom-ws6.active,
+#custom-ws7.active,
+#custom-ws8.active,
+#custom-ws9.active,
+#custom-ws10.active {
+  min-width: 84px;
+  color: @ink;
+  font-size: 19px;
+  background-image: linear-gradient(@fg, @fg), linear-gradient(111.04deg, @clear 0, @clear 9.33px, @fg 9.33px), linear-gradient(111.04deg, @fg 0, @fg 9.33px, @clear 9.33px);
+  background-size: 56px 26px, 10px 26px, 10px 26px;
+  background-position: 14px 4px, 4px 4px, 70px 4px;
+  background-repeat: no-repeat;
+}
+
+/* focused with more than one app: small dash under the icon */
+#custom-ws1.active.multi,
+#custom-ws2.active.multi,
+#custom-ws3.active.multi,
+#custom-ws4.active.multi,
+#custom-ws5.active.multi,
+#custom-ws6.active.multi,
+#custom-ws7.active.multi,
+#custom-ws8.active.multi,
+#custom-ws9.active.multi,
+#custom-ws10.active.multi {
+  background-image: linear-gradient(@ink, @ink), linear-gradient(@fg, @fg), linear-gradient(111.04deg, @clear 0, @clear 9.33px, @fg 9.33px), linear-gradient(111.04deg, @fg 0, @fg 9.33px, @clear 9.33px);
+  background-size: 8px 2px, 56px 26px, 10px 26px, 10px 26px;
+  background-position: 38px 26px, 14px 4px, 4px 4px, 70px 4px;
+}

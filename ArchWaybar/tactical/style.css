@@ -1,0 +1,151 @@
+/* ACCENT-START */
+@define-color accent #afafaf;
+@define-color on_accent #000000;
+/* ACCENT-END */
+
+@define-color accent_faint alpha(@accent, 0.28);
+
+* {
+  font-family: "JetBrainsMono Nerd Font", monospace;
+  font-size: 11px;
+  font-weight: 700;
+  border: none;
+  border-radius: 0;
+  min-height: 0;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+window#waybar {
+  background-color: alpha(#0a0a0b, 0.80);
+  color: @accent;
+  border: 1px solid alpha(@accent, 0.16);
+}
+
+tooltip {
+  background: #0a0a0b;
+  border: 1px solid @accent;
+  border-radius: 0;
+}
+tooltip label { color: @accent; }
+
+/* ───────── SHARED TILE ───────── */
+#custom-ws1, #custom-ws2, #custom-ws3, #custom-ws4, #custom-ws5,
+#custom-ws6, #custom-ws7, #custom-ws8, #custom-ws9, #custom-ws10,
+#custom-cpu, #custom-memory, #network, #custom-audio, #custom-control, #battery,
+#datetime, #custom-menu {
+  background: #111112;
+  border: 1px solid alpha(@accent, 0.14);
+  margin: 2px 2px;
+  color: @accent;
+}
+
+/* ───────── WORKSPACES ───────── */
+#custom-ws1, #custom-ws2, #custom-ws3, #custom-ws4, #custom-ws5,
+#custom-ws6, #custom-ws7, #custom-ws8, #custom-ws9, #custom-ws10 {
+  min-width: 36px;
+  min-height: 32px;
+  padding: 1px 5px;
+}
+#custom-ws1 { margin-left: 0; }
+
+#custom-ws1:hover, #custom-ws2:hover, #custom-ws3:hover,
+#custom-ws4:hover, #custom-ws5:hover, #custom-ws6:hover, #custom-ws7:hover,
+#custom-ws8:hover, #custom-ws9:hover, #custom-ws10:hover {
+  background: alpha(@accent, 0.08);
+  border-color: alpha(@accent, 0.35);
+}
+
+#custom-ws1.active, #custom-ws2.active, #custom-ws3.active,
+#custom-ws4.active, #custom-ws5.active, #custom-ws6.active, #custom-ws7.active,
+#custom-ws8.active, #custom-ws9.active, #custom-ws10.active {
+  background: alpha(@accent, 0.12);
+  border: 1px solid alpha(@accent, 0.55);
+  border-left: 3px solid @accent;
+  padding: 0 9px 0 5px;
+  margin-right: 2px;
+  color: @accent;
+  min-width: 0;
+}
+#custom-ws1.active:hover, #custom-ws2.active:hover, #custom-ws3.active:hover,
+#custom-ws4.active:hover, #custom-ws5.active:hover, #custom-ws6.active:hover,
+#custom-ws7.active:hover, #custom-ws8.active:hover, #custom-ws9.active:hover,
+#custom-ws10.active:hover {
+  background: alpha(@accent, 0.12);
+  border-color: alpha(@accent, 0.55);
+  border-left: 3px solid @accent;
+}
+
+/* ───────── CLOCK ───────── */
+#datetime {
+  padding: 0;
+  margin: 2px 2px;
+  min-height: 32px;
+  background: #121213;
+  border: 1px solid alpha(@accent, 0.18);
+  border-top: 2px solid @accent;
+}
+#clock.time {
+  font-size: 18px;
+  font-weight: 700;
+  color: @accent;
+  padding: 0 12px 0 14px;
+  letter-spacing: 1px;
+}
+#custom-date {
+  font-size: 11px;
+  font-weight: 700;
+  color: @accent;
+  padding: 0 12px 0 10px;
+  margin: 4px 0;
+  border-left: 1px solid alpha(@accent, 0.18);
+}
+
+/* ───────── TELEMETRY ───────── */
+#custom-cpu, #custom-memory, #network, #custom-audio, #custom-control, #battery {
+  color: @accent;
+  min-width: 56px;
+  min-height: 32px;
+  padding: 0 9px;
+}
+#network { min-width: 0; padding: 1px 10px; }
+#custom-audio { min-width: 0; padding: 0 8px; }
+/* Nerd Font sliders glyph sits right of its advance; trim min-width and add
+   right-padding so its ink centers inside the same 36px box. */
+#custom-control { min-width: 32px; padding: 0 4px 0 0; font-size: 18px; }
+#battery { min-width: 0; padding: 1px 9px; }
+
+
+#custom-cpu:hover, #custom-memory:hover, #network:hover,
+#custom-audio:hover, #custom-control:hover, #battery:hover {
+  background: alpha(@accent, 0.08);
+  border-color: alpha(@accent, 0.35);
+  color: @accent;
+}
+
+/* ───────── SEPARATOR + MENU ───────── */
+#custom-sep {
+  min-width: 0;
+  margin: 0 3px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: @accent_faint;
+  font-size: 20px;
+}
+
+#custom-menu {
+  font-size: 18px;
+  min-width: 36px;
+  min-height: 32px;
+  padding: 0;
+  margin-right: 6px;
+  background: #111112;
+  border-color: alpha(@accent, 0.14);
+  color: @accent;
+}
+#custom-menu:hover {
+  background: @accent;
+  border-color: @accent;
+  color: @on_accent;
+}
